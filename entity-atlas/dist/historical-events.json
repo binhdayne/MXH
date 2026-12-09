@@ -1,0 +1,148 @@
+[
+  {
+    "node": "Molotov–Ribbentrop Pact",
+    "title": "Hiệp ước Molotov–Ribbentrop",
+    "start": "1939-08-23",
+    "end": "1939-08-23",
+    "place": "Moscow, Liên Xô",
+    "host": "SU",
+    "lat": 55.756,
+    "lon": 37.617,
+    "participants": [
+      "DE",
+      "SU"
+    ],
+    "summary": "Đức Quốc xã và Liên Xô ký hiệp ước bất tương xâm. Bản đồ đánh dấu lễ ký.",
+    "source": "https://en.wikipedia.org/wiki/Special:PermanentLink/1390110364",
+    "coordinatePrecision": "xấp xỉ theo thành phố"
+  },
+  {
+    "node": "Tripartite Pact",
+    "title": "Lễ ký Hiệp ước Ba bên",
+    "start": "1940-09-27",
+    "end": "1940-09-27",
+    "place": "Berlin, Đức Quốc xã",
+    "host": "DE",
+    "lat": 52.52,
+    "lon": 13.405,
+    "participants": [
+      "DE",
+      "IT",
+      "JP"
+    ],
+    "summary": "Đức Quốc xã, Ý và Nhật Bản ký Hiệp ước Ba bên. Hitler có mặt tại lễ ký.",
+    "source": "https://en.wikipedia.org/wiki/Special:PermanentLink/1387479838",
+    "coordinatePrecision": "xấp xỉ theo thành phố"
+  },
+  {
+    "node": "Soviet–Japanese Neutrality Pact",
+    "title": "Lễ ký Hiệp ước Trung lập Xô–Nhật",
+    "start": "1941-04-13",
+    "end": "1941-04-13",
+    "place": "Moscow, Liên Xô",
+    "host": "SU",
+    "lat": 55.756,
+    "lon": 37.617,
+    "participants": [
+      "SU",
+      "JP"
+    ],
+    "summary": "Đại diện Liên Xô và Nhật Bản ký hiệp ước trung lập tại Moscow.",
+    "source": "https://en.wikipedia.org/wiki/Soviet%E2%80%93Japanese_Neutrality_Pact",
+    "coordinatePrecision": "xấp xỉ theo thành phố"
+  },
+  {
+    "node": "Greater East Asia Conference",
+    "title": "Hội nghị Đại Đông Á",
+    "start": "1943-11-05",
+    "end": "1943-11-06",
+    "place": "Tokyo, Đế quốc Nhật Bản",
+    "host": "JP",
+    "lat": 35.676,
+    "lon": 139.65,
+    "participants": [
+      "JP",
+      "MM",
+      "TH",
+      "PH",
+      "MC",
+      "WJ",
+      "AI"
+    ],
+    "summary": "Nhật Bản chủ trì hội nghị với đại diện các chính quyền trong khu vực. Subhas Chandra Bose dự với tư cách quan sát viên.",
+    "source": "https://en.wikipedia.org/wiki/Special:PermanentLink/1382616841",
+    "coordinatePrecision": "xấp xỉ theo thành phố"
+  },
+  {
+    "node": "Cairo Conference",
+    "title": "Hội nghị Cairo",
+    "start": "1943-11-22",
+    "end": "1943-11-26",
+    "place": "Cairo, Ai Cập",
+    "host": "EG",
+    "lat": 30.044,
+    "lon": 31.236,
+    "participants": [
+      "CN",
+      "UK",
+      "US"
+    ],
+    "summary": "Lãnh đạo Trung Hoa Dân Quốc, Anh và Mỹ họp bàn về chiến tranh với Nhật Bản và các vấn đề sau chiến tranh.",
+    "source": "https://en.wikipedia.org/wiki/Special:PermanentLink/1388811224",
+    "coordinatePrecision": "xấp xỉ theo thành phố"
+  },
+  {
+    "node": "Tehran Conference",
+    "title": "Hội nghị Tehran",
+    "start": "1943-11-28",
+    "end": "1943-12-01",
+    "place": "Tehran, Iran",
+    "host": "IR",
+    "lat": 35.689,
+    "lon": 51.389,
+    "participants": [
+      "SU",
+      "UK",
+      "US"
+    ],
+    "summary": "Stalin, Roosevelt và Churchill họp để phối hợp chiến lược của Đồng minh.",
+    "source": "https://en.wikipedia.org/wiki/Special:PermanentLink/1388297628",
+    "coordinatePrecision": "xấp xỉ theo thành phố"
+  },
+  {
+    "node": "Yalta Conference",
+    "title": "Hội nghị Yalta",
+    "start": "1945-02-04",
+    "end": "1945-02-11",
+    "place": "Livadia, gần Yalta (Liên Xô thời điểm hội nghị)",
+    "host": "SU",
+    "lat": 44.468,
+    "lon": 34.143,
+    "participants": [
+      "SU",
+      "UK",
+      "US"
+    ],
+    "summary": "Lãnh đạo Liên Xô, Anh và Mỹ bàn về việc tổ chức lại Đức và châu Âu sau chiến tranh.",
+    "source": "https://en.wikipedia.org/wiki/Special:PermanentLink/1387811187",
+    "coordinatePrecision": "gần địa điểm hội nghị"
+  },
+  {
+    "node": "Potsdam Conference",
+    "title": "Hội nghị Potsdam",
+    "start": "1945-07-17",
+    "end": "1945-08-02",
+    "place": "Cecilienhof, Potsdam (vùng Đức do Liên Xô chiếm đóng)",
+    "host": "DE",
+    "lat": 52.419,
+    "lon": 13.07,
+    "participants": [
+      "SU",
+      "UK",
+      "US"
+    ],
+    "summary": "Liên Xô, Anh và Mỹ bàn về trật tự hậu chiến. Clement Attlee thay Winston Churchill đại diện Anh trong quá trình hội nghị.",
+    "source": "https://en.wikipedia.org/wiki/Special:PermanentLink/1386407566",
+    "coordinatePrecision": "gần địa điểm hội nghị"
+  }
+]

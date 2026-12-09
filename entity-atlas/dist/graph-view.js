@@ -28,9 +28,10 @@ class GraphView{
   this.canvas.width=Math.round(rect.width*ratio);this.canvas.height=Math.round(rect.height*ratio);this.ratio=ratio;
   if(this.pendingFit){this.pendingFit=false;this.fit()}else this.schedule();
  }
- setData(nodes,edges,{positions=null,focus=null,groups=[]}={}){
+ setData(nodes,edges,{positions=null,focus=null,groups=[],preserveCamera=false}={}){
+  const keepCamera=preserveCamera&&this.nodes.length>0;
   this.simulation?.stop();this.layoutToken=(this.layoutToken||0)+1;const token=this.layoutToken;this.focusId=focus;this.selectedId=null;this.clearHover();this.groups=groups;
-  if(positions){this.nodes=nodes.map(n=>({...n,...positions.get(n.id),r:GraphModel.radius(n,true)}));const byId=new Map(this.nodes.map(n=>[n.id,n]));this.edges=edges.map(e=>({...e,source:byId.get(e.source),target:byId.get(e.target)})).filter(e=>e.source&&e.target);this.done=true;this.reindex();this.fit()}
+  if(positions){this.nodes=nodes.map(n=>({...n,...positions.get(n.id),r:GraphModel.radius(n,true)}));const byId=new Map(this.nodes.map(n=>[n.id,n]));this.edges=edges.map(e=>({...e,source:byId.get(e.source),target:byId.get(e.target)})).filter(e=>e.source&&e.target);this.done=true;this.reindex();if(!keepCamera)this.fit()}
   else{
    const layout=GraphModel.prepare(nodes,edges,{focus});this.nodes=layout.nodes;this.edges=layout.edges;this.simulation=layout.simulation;this.done=false;let ticks=0;
    const advance=()=>{if(token!==this.layoutToken)return;this.simulation.tick(6);ticks+=6;this.reindex();this.fit(false);if(ticks<180){this.layoutFrame=requestAnimationFrame(advance)}else{this.done=true;this.simulation.stop();this.reindex();this.fit();this.describe()}};

@@ -11,21 +11,25 @@ class NetworkOverview{
   $('overview-community').innerHTML='<option value="">Tất cả cộng đồng</option>'+Object.entries(this.data.stats.community_sizes).map(([id,size])=>'<option value="'+id+'">Cộng đồng '+(+id+1)+' · '+size+' nút</option>').join('');
   $('overview-relation').innerHTML='<option value="">Tất cả quan hệ</option>'+[...new Set(this.data.edges.map(e=>e.relation))].sort().map(t=>'<option value="'+t+'">'+safe(this.options.relations[t]||t)+'</option>').join('');
   this.view=new GraphView($('overview-graph'),{overview:true,relations:this.options.relations,onSelect:id=>this.showNode(id),onOpen:id=>this.options.openProfile(id),onEdge:e=>this.showEdge(e)});
-  for(const id of ['overview-kind','overview-community','overview-relation','overview-sign','overview-year'])$(id).onchange=()=>this.apply();
+  for(const id of ['overview-kind','overview-community','overview-relation','overview-sign','overview-year'])$(id).onchange=()=>{if(id==='overview-year')this.pause();this.apply()};
   $('overview-color').onchange=()=>{this.view.colorMode=$('overview-color').value;this.view.schedule()};
+  this.time=new TimeMachine(this);
   $('overview-reset').onclick=()=>this.reset();$('overview-search').disabled=false;$('overview-search').oninput=()=>this.search();
   $('overview-search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('overview-results').querySelector('button')?.click()}};
   this.apply();return this;
  }
- async open(){try{await this.ready;this.view.resize();this.view.fit()}catch(e){$('overview-count').textContent=e.message}}
+ pause(){this.time?.pause()}
+ async open(){try{await this.ready;this.view.resize();this.apply();this.view.fit()}catch(e){$('overview-count').textContent=e.message}}
  filters(){return {kind:$('overview-kind').value,community:$('overview-community').value,relation:$('overview-relation').value,sign:$('overview-sign').value,year:$('overview-year').value}}
  apply(){
- const filtered=GraphModel.filterGraph(this.data,this.filters());this.filtered=filtered;
-  this.view.setData(filtered.nodes,filtered.edges,{positions:this.positions,groups:this.groups.filter(g=>filtered.nodes.some(n=>n.community===g.id))});
+ const filters=this.filters(),base=GraphModel.filterGraph(this.data,{...filters,year:''});
+ const frame=this.time.render(base,filters.year),incident=frame?new Set(frame.current.flatMap(e=>[e.source,e.target])):null,filtered=frame?{nodes:base.nodes.filter(n=>incident.has(n.id)),edges:frame.current}:base;
+ this.filtered=filtered;
+ this.view.setData(filtered.nodes,filtered.edges,{positions:this.positions,groups:this.groups.filter(g=>filtered.nodes.some(n=>n.community===g.id)),preserveCamera:!!filters.year});
   $('overview-count').textContent=filtered.nodes.length.toLocaleString('vi-VN')+' / '+this.data.nodes.length.toLocaleString('vi-VN')+' nút · '+filtered.edges.length.toLocaleString('vi-VN')+' / '+this.data.edges.length.toLocaleString('vi-VN')+' quan hệ';
   $('overview-selection').innerHTML='<h2>Khám phá thực thể</h2><p>Bấm một nút để xem thông tin tại đây. Bấm đúp hoặc chọn “Mở hồ sơ” để phân tích chi tiết.</p><p>Rê chuột để đọc tên đầy đủ. Khi phóng to, các nhãn được hiển thị thêm ở những vị trí đủ chỗ.</p>';
  }
- reset(){for(const id of ['overview-kind','overview-community','overview-relation','overview-sign','overview-year'])$(id).value='';$('overview-search').value='';$('overview-results').innerHTML='';this.apply()}
+ reset(){this.pause();for(const id of ['overview-kind','overview-community','overview-relation','overview-sign','overview-year'])$(id).value='';$('overview-search').value='';$('overview-results').innerHTML='';this.apply()}
  search(){
   const q=norm($('overview-search').value.trim());if(!q){$('overview-results').innerHTML='';return}
   let found=this.data.nodes.filter(n=>norm(n.name).includes(q));
@@ -40,6 +44,7 @@ class NetworkOverview{
   $('overview-selection').querySelectorAll('[data-neighbor]').forEach(b=>b.onclick=()=>{this.view.focus(b.dataset.neighbor);this.showNode(b.dataset.neighbor)});
  }
  showEdge(e){
+  this.pause();this.options.inspectEdge?.(e.id);
   let link='';try{const u=new URL(e.wiki_url);if(['en.wikipedia.org','vi.wikipedia.org'].includes(u.hostname))link='<a href="'+safe(u.href)+'" target="_blank" rel="noreferrer">Đọc nguồn Wikipedia</a>'}catch{}
   $('overview-selection').innerHTML='<span class="eyebrow">QUAN HỆ ĐANG CHỌN</span><h2>'+safe(this.options.relations[e.relation]||e.relation)+'</h2><p><b>'+safe(e.source.name)+'</b> '+(e.symmetric?'↔':'→')+' <b>'+safe(e.target.name)+'</b></p><p>Năm '+safe(e.start_year!=null?e.start_year+'–'+e.end_year:e.year||'chưa rõ')+' · Dấu '+(e.sign===1?'+1':e.sign===-1?'−1':'bối cảnh')+'</p>'+link+(e.evidence?'<p>'+safe(e.evidence)+'</p>':'')+'<p>Chiều ở đây là chiều cạnh gốc; vị trí trên hình chỉ dùng cho trình bày.</p>';
  }

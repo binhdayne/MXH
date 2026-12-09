@@ -27,10 +27,32 @@ Sau khi xuất lại `dist/graph.json`, cần Node.js 18+ để tạo lại bố
 
 ```powershell
 node build_layout.cjs
-node --test test_network.cjs test_qa.cjs
+node --test test_network.cjs test_qa.cjs test_explore.cjs test_explore_ui.cjs
 ```
 
 `dist/layout.json` chứa tọa độ, ID và SHA-256 của graph gốc. Kiểm thử kiểm tra toàn bộ nút/cạnh, tính nhất quán của bộ lọc, bố cục, nhãn và các câu hỏi GraphRAG hiện có.
+
+## Cỗ máy thời gian và kiểm chứng cạnh
+
+Trong **Toàn cảnh mạng**, chọn năm bằng thanh trượt hoặc bấm **Phát 1939–1945**. Có thể đổi tốc độ, lặp lại và quay về toàn giai đoạn. Phát tự dừng khi chuyển trang, mở bằng chứng, ẩn tab hoặc đến 1945 (nếu không bật lặp).
+
+- **Trong năm:** sự kiện chỉ hiện tại năm ghi trong bản ghi; quan hệ có start_year/end_year hiện trong cả nhiệm kỳ. Không kéo dài các sự kiện một năm sang những năm sau. Cạnh thiếu thời gian bị bỏ qua và được thống kê.
+- **Lịch sử đến năm:** giữ bản ghi sự kiện đã xảy ra và nhiệm kỳ đã bắt đầu, kể cả đã kết thúc; đây không phải mạng quan hệ đang có hiệu lực.
+- **Xem thay đổi và bằng chứng:** so với năm liền trước trong cùng bộ lọc; năm 1939 là khung đầu, không giả định mạng trước đó trống. Cạnh không còn trên khung không đủ chứng minh quan hệ đã kết thúc. Bấm bản ghi để đối chiếu nguồn.
+
+Bố cục giữ cùng hệ tọa độ khi đổi năm. Các điểm PageRank, k-core và cộng đồng hiển thị là chỉ số toàn mạng, chưa tính lại theo năm.
+
+Bấm cạnh trên mạng lân cận/toàn cảnh hoặc nút **Kính lúp & duyệt cạnh** trong danh sách bằng chứng để mở hộp đối chiếu. Hộp hiển thị các bản ghi giữa cùng cặp node, đoạn trích, URL, phương pháp, thời gian và trạng thái gốc. Không có đoạn trích thì hiển thị rõ là thiếu; không tự tạo bằng chứng.
+
+Nhập tên người duyệt, ghi chú, kết luận **Đã đối chiếu / Cần sửa / Không chấp nhận** và đề xuất sửa nếu cần. Kết luận Đã đối chiếu yêu cầu xác nhận đủ nguồn, thực thể, quan hệ và thời gian. Bản duyệt là ghi chú do người dùng nhập, không phải chứng nhận tự động về tính đúng đắn.
+
+Trong **Dữ liệu & đánh giá**, hàng chờ hỗ trợ tìm, lọc trạng thái, phân trang và **Xuất bản duyệt JSON**. Lịch sử sửa kết luận được giữ nguyên. Ghi chú lưu bằng localStorage trên đúng trình duyệt/origin; không đồng bộ giữa máy, không cập nhật Neo4j/graph và không tự sửa cờ human_review_pending. Xuất JSON để hai sinh viên đối chiếu độc lập. Nếu nội dung bằng chứng/thời gian/đầu mút thay đổi, bản duyệt được đánh dấu cần duyệt lại. Nếu trình duyệt chặn lưu hoặc hết dung lượng, ứng dụng thông báo; cần xuất tệp để tránh mất kết quả. Số cạnh đã duyệt không phải precision/recall của graph.
+
+### Bản đồ sự kiện
+
+Mở **Bản đồ lịch sử** để xem tám hội nghị và lễ ký đã có trong đồ thị, lọc theo năm, nơi diễn ra hoặc bên tham gia. Nhấn dấu trên bản đồ hoặc chọn dòng sự kiện để xem nguồn, vai trò và mở hồ sơ/đồ thị tương ứng. Chọn lớp **Nhóm node theo quốc gia** để khám phá chính khách, đảng phái và chính phủ theo dữ liệu toàn kỳ. Bộ lọc năm và chế độ thời gian được dùng chung với **Cỗ máy thời gian**.
+
+`dist/historical-events.json` lưu ngày, vị trí tham chiếu, tóm tắt, nguồn Wikipedia và bên tham gia. Tọa độ ở cấp thành phố hoặc xấp xỉ địa điểm hội nghị. Các nhóm chính trị đặc thù như chính quyền Uông Tinh Vệ được ghi riêng. Bản đồ dùng lớp đất liền [Natural Earth 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) từ [bản phát hành 5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2), thuộc [phạm vi công cộng](https://www.naturalearthdata.com/about/terms-of-use/). Lớp này chỉ mô tả đường bờ biển, chưa có đường biên giới theo năm. Mô-đun bản đồ đọc các cạnh và ID từ snapshot để mở lại nguồn trong Kính lúp bằng chứng.
 
 ## Triển khai theo đề cuối kỳ
 
