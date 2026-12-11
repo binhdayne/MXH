@@ -1,0 +1,191 @@
+[
+  {
+    "slug": "britain",
+    "title": "Trận chiến nước Anh",
+    "start": "1940-07-10",
+    "end": "1940-10-31",
+    "place": "Không phận Anh và eo biển Manche",
+    "host": "UK",
+    "lat": 50.8,
+    "lon": 0.5,
+    "participants": [
+      "UK",
+      "CA",
+      "DE",
+      "IT"
+    ],
+    "summary": "Lực lượng không quân Anh và các lực lượng hỗ trợ phòng thủ trước chiến dịch không kích của Đức. Khoảng thời gian hiển thị theo cách xác định chính thức của Anh.",
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Britain",
+    "sides": [
+      {
+        "name": "Phía phòng thủ",
+        "codes": [
+          "UK",
+          "CA"
+        ],
+        "people": [
+          "Hugh Dowding",
+          "Keith Park"
+        ]
+      },
+      {
+        "name": "Phía tấn công",
+        "codes": [
+          "DE",
+          "IT"
+        ],
+        "people": [
+          "Hermann Göring",
+          "Albert Kesselring"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "midway",
+    "title": "Trận Midway",
+    "start": "1942-06-04",
+    "end": "1942-06-07",
+    "place": "Vùng biển gần đảo san hô Midway, Thái Bình Dương",
+    "host": "US",
+    "lat": 30,
+    "lon": -178,
+    "participants": [
+      "US",
+      "JP"
+    ],
+    "summary": "Hải quân Mỹ và Nhật Bản giao chiến gần Midway. Trận đánh kết thúc với chiến thắng của Mỹ.",
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Midway",
+    "sides": [
+      {
+        "name": "Mỹ",
+        "codes": [
+          "US"
+        ],
+        "people": [
+          "Chester Nimitz",
+          "Frank Jack Fletcher",
+          "Raymond Spruance"
+        ]
+      },
+      {
+        "name": "Nhật Bản",
+        "codes": [
+          "JP"
+        ],
+        "people": [
+          "Isoroku Yamamoto",
+          "Chūichi Nagumo"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "stalingrad",
+    "title": "Trận Stalingrad",
+    "start": "1942-07-17",
+    "end": "1943-02-02",
+    "place": "Stalingrad (nay là Volgograd), Liên Xô thời điểm trận đánh",
+    "host": "SU",
+    "lat": 48.7,
+    "lon": 44.517,
+    "participants": [
+      "SU",
+      "DE",
+      "IT",
+      "RO",
+      "HU",
+      "HR"
+    ],
+    "summary": "Liên Xô giao chiến với Đức Quốc xã và các lực lượng phe Trục để giành quyền kiểm soát Stalingrad. Mốc bắt đầu theo hộp thông tin Wikipedia.",
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad",
+    "sides": [
+      {
+        "name": "Liên Xô",
+        "codes": [
+          "SU"
+        ],
+        "people": [
+          "Joseph Stalin",
+          "Vasily Chuikov"
+        ]
+      },
+      {
+        "name": "Phe Trục",
+        "codes": [
+          "DE",
+          "IT",
+          "RO",
+          "HU",
+          "HR"
+        ],
+        "people": [
+          "Adolf Hitler",
+          "Friedrich Paulus"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "normandy",
+    "title": "Cuộc đổ bộ Normandy (D-Day)",
+    "start": "1944-06-06",
+    "end": "1944-06-06",
+    "place": "Bờ biển Normandy, Pháp",
+    "host": "FR",
+    "lat": 49.34,
+    "lon": -0.6,
+    "participants": [
+      "UK",
+      "US",
+      "CA",
+      "FR",
+      "AU",
+      "CS",
+      "PL",
+      "NL",
+      "NO",
+      "NZ",
+      "GR",
+      "ZA",
+      "SR",
+      "DE"
+    ],
+    "summary": "Lực lượng Đồng minh đổ bộ vào Normandy ngày 6/6/1944, mở đầu chiến dịch Overlord. Thẻ này ghi ngày đổ bộ D-Day.",
+    "source": "https://en.wikipedia.org/wiki/Normandy_landings",
+    "sides": [
+      {
+        "name": "Đồng minh",
+        "codes": [
+          "UK",
+          "US",
+          "CA",
+          "FR",
+          "AU",
+          "CS",
+          "PL",
+          "NL",
+          "NO",
+          "NZ",
+          "GR",
+          "ZA",
+          "SR"
+        ],
+        "people": [
+          "Dwight D. Eisenhower",
+          "Bernard Montgomery"
+        ]
+      },
+      {
+        "name": "Đức Quốc xã",
+        "codes": [
+          "DE"
+        ],
+        "people": [
+          "Gerd von Rundstedt",
+          "Erwin Rommel"
+        ]
+      }
+    ]
+  }
+]

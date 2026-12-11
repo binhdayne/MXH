@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "poland",
+    "title": "Đức tấn công Ba Lan",
+    "start": "1939-09-01",
+    "end": "1939-10-06",
+    "place": "Ba Lan",
+    "host": "PL39",
+    "lat": 52.23,
+    "lon": 21.01,
+    "participants": [
+      "DE",
+      "PL39",
+      "SU"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Invasion_of_Poland",
+    "summary": "Chiến dịch tại Ba Lan mở đầu chiến tranh ở châu Âu; tọa độ tham chiếu tại Warszawa.",
+    "category": "battle",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "dunkirk",
+    "title": "Cuộc di tản Dunkirk",
+    "start": "1940-05-26",
+    "end": "1940-06-04",
+    "place": "Dunkirk, Pháp",
+    "host": "FR",
+    "lat": 51.03,
+    "lon": 2.37,
+    "participants": [
+      "UK",
+      "FR",
+      "DE"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Dunkirk_evacuation",
+    "summary": "Quân Đồng minh được sơ tán khỏi khu vực Dunkirk khi lực lượng Đức tiến vào miền bắc Pháp.",
+    "category": "battle",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "barbarossa",
+    "title": "Khởi đầu Chiến dịch Barbarossa",
+    "start": "1941-06-22",
+    "end": "1941-06-22",
+    "place": "Miền tây Liên Xô",
+    "host": "SU",
+    "lat": 52.1,
+    "lon": 23.69,
+    "participants": [
+      "DE",
+      "SU"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Operation_Barbarossa",
+    "summary": "Đức Quốc xã mở cuộc tấn công Liên Xô; tọa độ tham chiếu gần Brest.",
+    "category": "battle",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "pearl-harbor",
+    "title": "Cuộc tấn công Trân Châu Cảng",
+    "start": "1941-12-07",
+    "end": "1941-12-07",
+    "place": "Trân Châu Cảng, Hawaii",
+    "host": "US",
+    "lat": 21.36,
+    "lon": -157.95,
+    "participants": [
+      "JP",
+      "US"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+    "summary": "Không quân hải quân Nhật Bản tấn công căn cứ Trân Châu Cảng của Hoa Kỳ.",
+    "category": "battle",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "el-alamein",
+    "title": "Trận El Alamein lần thứ hai",
+    "start": "1942-10-23",
+    "end": "1942-11-04",
+    "place": "El Alamein, Ai Cập",
+    "host": "EG",
+    "lat": 30.83,
+    "lon": 28.95,
+    "participants": [
+      "UK",
+      "DE",
+      "IT"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein",
+    "summary": "Các lực lượng do Anh chỉ huy đối đầu với quân Đức và Ý tại El Alamein.",
+    "category": "battle",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "torch",
+    "title": "Khởi đầu Chiến dịch Torch",
+    "start": "1942-11-08",
+    "end": "1942-11-08",
+    "place": "Bắc Phi thuộc Pháp",
+    "host": "DZ",
+    "lat": 35.69,
+    "lon": -0.64,
+    "participants": [
+      "US",
+      "UK"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Operation_Torch",
+    "summary": "Lực lượng Hoa Kỳ và Anh đổ bộ vào Maroc và Algeria; tọa độ tham chiếu tại Oran.",
+    "category": "battle",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "guadalcanal",
+    "title": "Hải chiến Guadalcanal",
+    "start": "1942-11-12",
+    "end": "1942-11-15",
+    "place": "Vùng biển Guadalcanal",
+    "host": "SB",
+    "lat": -9.13,
+    "lon": 159.93,
+    "participants": [
+      "US",
+      "JP"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Naval_Battle_of_Guadalcanal",
+    "summary": "Hải quân Hoa Kỳ và Nhật Bản giao chiến gần Guadalcanal thuộc quần đảo Solomon.",
+    "category": "battle",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "auschwitz",
+    "title": "Giải phóng Auschwitz",
+    "start": "1945-01-27",
+    "end": "1945-01-27",
+    "place": "Auschwitz, Ba Lan bị chiếm đóng",
+    "host": "PL39",
+    "lat": 50.035,
+    "lon": 19.205,
+    "participants": [
+      "SU"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Liberation_of_Auschwitz_concentration_camp",
+    "summary": "Quân đội Liên Xô giải phóng khu trại Auschwitz.",
+    "category": "humanitarian",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "indochina",
+    "title": "Nhật đảo chính Pháp ở Đông Dương",
+    "start": "1945-03-09",
+    "end": "1945-03-09",
+    "place": "Đông Dương thuộc Pháp",
+    "host": "VN",
+    "lat": 21.03,
+    "lon": 105.85,
+    "participants": [
+      "JP"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Japanese_coup_d%27%C3%A9tat_in_French_Indochina",
+    "summary": "Lực lượng Nhật giải giới quân đội Pháp tại Đông Dương; tọa độ tham chiếu tại Hà Nội.",
+    "category": "political",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "germany-surrender",
+    "title": "Lễ ký văn kiện Đức đầu hàng tại Berlin",
+    "start": "1945-05-08",
+    "end": "1945-05-08",
+    "place": "Berlin-Karlshorst, Đức",
+    "host": "DE",
+    "lat": 52.483,
+    "lon": 13.539,
+    "participants": [
+      "DE",
+      "SU",
+      "US",
+      "UK"
+    ],
+    "source": "https://en.wikipedia.org/wiki/German_Instrument_of_Surrender",
+    "summary": "Văn kiện đầu hàng quân sự của Đức được ký tại Berlin-Karlshorst.",
+    "category": "diplomacy",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "un-charter",
+    "title": "Ký Hiến chương Liên Hợp Quốc",
+    "start": "1945-06-26",
+    "end": "1945-06-26",
+    "place": "San Francisco, Hoa Kỳ",
+    "host": "US",
+    "lat": 37.779,
+    "lon": -122.421,
+    "participants": [
+      "US",
+      "UK",
+      "SU",
+      "CN"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations",
+    "summary": "Đại diện 50 nước ký Hiến chương Liên Hợp Quốc tại San Francisco.",
+    "category": "diplomacy",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "hiroshima",
+    "title": "Vụ ném bom nguyên tử Hiroshima",
+    "start": "1945-08-06",
+    "end": "1945-08-06",
+    "place": "Hiroshima, Nhật Bản",
+    "host": "JP",
+    "lat": 34.395,
+    "lon": 132.454,
+    "participants": [
+      "US",
+      "JP"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
+    "summary": "Hoa Kỳ ném bom nguyên tử xuống Hiroshima ngày 6 tháng 8 năm 1945.",
+    "category": "humanitarian",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  },
+  {
+    "slug": "vietnam-independence",
+    "title": "Tuyên ngôn Độc lập Việt Nam",
+    "start": "1945-09-02",
+    "end": "1945-09-02",
+    "place": "Quảng trường Ba Đình, Hà Nội",
+    "host": "VN",
+    "lat": 21.037,
+    "lon": 105.835,
+    "participants": [
+      "DRV"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Proclamation_of_Independence_of_the_Democratic_Republic_of_Vietnam",
+    "summary": "Hồ Chí Minh công bố Tuyên ngôn Độc lập của nước Việt Nam Dân chủ Cộng hòa.",
+    "category": "political",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực",
+    "speaker": "Hồ Chí Minh"
+  },
+  {
+    "slug": "japan-surrender",
+    "title": "Lễ ký văn kiện Nhật Bản đầu hàng",
+    "start": "1945-09-02",
+    "end": "1945-09-02",
+    "place": "Vịnh Tokyo, Nhật Bản",
+    "host": "JP",
+    "lat": 35.35,
+    "lon": 139.77,
+    "participants": [
+      "JP",
+      "US",
+      "CN",
+      "UK",
+      "SU"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Surrender_of_Japan",
+    "summary": "Đại diện Nhật Bản và các nước Đồng minh ký văn kiện đầu hàng trên vịnh Tokyo.",
+    "category": "diplomacy",
+    "coordinatePrecision": "điểm tham chiếu gần địa điểm hoặc khu vực"
+  }
+]

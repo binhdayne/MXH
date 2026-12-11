@@ -1,0 +1,408 @@
+[
+  {
+    "page": "Anne_Frank",
+    "nodes": [
+      {
+        "slug": "anne",
+        "name": "Anne Frank",
+        "kind": "WartimePerson"
+      },
+      {
+        "slug": "diary",
+        "name": "Nhật ký Anne Frank",
+        "kind": "WartimeDocument"
+      },
+      {
+        "slug": "annex",
+        "name": "Nhà ẩn náu của Anne Frank",
+        "kind": "WartimePlace"
+      },
+      {
+        "slug": "amsterdam",
+        "name": "Amsterdam",
+        "kind": "WartimePlace"
+      },
+      {
+        "slug": "miep",
+        "name": "Miep Gies",
+        "kind": "WartimePerson"
+      },
+      {
+        "slug": "otto",
+        "name": "Otto Frank",
+        "kind": "WartimePerson"
+      }
+    ],
+    "edges": [
+      {
+        "source": "anne",
+        "relation": "WROTE",
+        "target": "diary",
+        "start_year": 1942,
+        "end_year": 1944,
+        "evidence": "Anne Frank viết nhật ký trong thời gian sống tại Hà Lan."
+      },
+      {
+        "source": "anne",
+        "relation": "HID_AT",
+        "target": "annex",
+        "start_year": 1942,
+        "end_year": 1944,
+        "evidence": "Anne cùng gia đình ẩn náu ở phần nhà phía sau văn phòng Opekta."
+      },
+      {
+        "source": "otto",
+        "relation": "HID_AT",
+        "target": "annex",
+        "start_year": 1942,
+        "end_year": 1944,
+        "evidence": "Otto Frank cùng gia đình trú ẩn tại đây."
+      },
+      {
+        "source": "annex",
+        "relation": "LOCATED_IN",
+        "target": "amsterdam",
+        "start_year": null,
+        "end_year": null,
+        "evidence": "Nơi ẩn náu nằm trên phố Prinsengracht ở Amsterdam."
+      },
+      {
+        "source": "miep",
+        "relation": "PRESERVED",
+        "target": "diary",
+        "start_year": 1944,
+        "end_year": 1945,
+        "evidence": "Miep Gies giữ lại những trang nhật ký sau khi gia đình Frank bị bắt."
+      }
+    ]
+  },
+  {
+    "page": "Battle_of_Midway",
+    "nodes": [
+      {
+        "slug": "enterprise",
+        "name": "USS Enterprise (CV-6)",
+        "kind": "WartimeVessel"
+      },
+      {
+        "slug": "yorktown",
+        "name": "USS Yorktown (CV-5)",
+        "kind": "WartimeVessel"
+      },
+      {
+        "slug": "hornet",
+        "name": "USS Hornet (CV-8)",
+        "kind": "WartimeVessel"
+      },
+      {
+        "slug": "akagi",
+        "name": "Akagi",
+        "kind": "WartimeVessel"
+      },
+      {
+        "slug": "kaga",
+        "name": "Kaga",
+        "kind": "WartimeVessel"
+      },
+      {
+        "slug": "hiryu",
+        "name": "Hiryū",
+        "kind": "WartimeVessel"
+      },
+      {
+        "slug": "soryu",
+        "name": "Sōryū",
+        "kind": "WartimeVessel"
+      },
+      {
+        "slug": "mitscher",
+        "name": "Marc Mitscher",
+        "kind": "WartimePerson"
+      }
+    ],
+    "edges": [
+      {
+        "source": "enterprise",
+        "relation": "PARTICIPATED_IN",
+        "target": "Trận Midway",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "USS Enterprise (CV-6) là tàu sân bay tham gia trận Midway."
+      },
+      {
+        "source": "yorktown",
+        "relation": "PARTICIPATED_IN",
+        "target": "Trận Midway",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "USS Yorktown (CV-5) là tàu sân bay tham gia trận Midway."
+      },
+      {
+        "source": "hornet",
+        "relation": "PARTICIPATED_IN",
+        "target": "Trận Midway",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "USS Hornet (CV-8) là tàu sân bay tham gia trận Midway."
+      },
+      {
+        "source": "akagi",
+        "relation": "PARTICIPATED_IN",
+        "target": "Trận Midway",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "Akagi là tàu sân bay tham gia trận Midway."
+      },
+      {
+        "source": "kaga",
+        "relation": "PARTICIPATED_IN",
+        "target": "Trận Midway",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "Kaga là tàu sân bay tham gia trận Midway."
+      },
+      {
+        "source": "hiryu",
+        "relation": "PARTICIPATED_IN",
+        "target": "Trận Midway",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "Hiryū là tàu sân bay tham gia trận Midway."
+      },
+      {
+        "source": "soryu",
+        "relation": "PARTICIPATED_IN",
+        "target": "Trận Midway",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "Sōryū là tàu sân bay tham gia trận Midway."
+      },
+      {
+        "source": "mitscher",
+        "relation": "COMMANDED",
+        "target": "hornet",
+        "start_year": 1942,
+        "end_year": 1942,
+        "evidence": "Marc Mitscher là hạm trưởng USS Hornet tại Midway."
+      }
+    ]
+  },
+  {
+    "page": "Vietnamese_famine_of_1944–1945",
+    "nodes": [
+      {
+        "slug": "famine",
+        "name": "Nạn đói Việt Nam 1944–1945",
+        "kind": "WartimeCrisis"
+      },
+      {
+        "slug": "north",
+        "name": "Miền Bắc Việt Nam",
+        "kind": "WartimePlace"
+      }
+    ],
+    "edges": [
+      {
+        "source": "famine",
+        "relation": "OCCURRED_AT",
+        "target": "north",
+        "start_year": 1944,
+        "end_year": 1945,
+        "evidence": "Nạn đói ảnh hưởng nghiêm trọng tới miền Bắc Việt Nam vào cuối chiến tranh."
+      }
+    ]
+  },
+  {
+    "page": "Bletchley_Park",
+    "nodes": [
+      {
+        "slug": "bletchley",
+        "name": "Bletchley Park",
+        "kind": "WartimePlace"
+      },
+      {
+        "slug": "turing",
+        "name": "Alan Turing",
+        "kind": "WartimePerson"
+      },
+      {
+        "slug": "gc",
+        "name": "Trường Mật mã Chính phủ Anh",
+        "kind": "WartimeOrganization"
+      },
+      {
+        "slug": "enigma",
+        "name": "Máy mật mã Enigma",
+        "kind": "WartimeTechnology"
+      }
+    ],
+    "edges": [
+      {
+        "source": "turing",
+        "relation": "WORKED_AT",
+        "target": "bletchley",
+        "start_year": 1939,
+        "end_year": 1939,
+        "evidence": "Alan Turing đến làm việc tại Bletchley Park khi Anh bước vào chiến tranh."
+      },
+      {
+        "source": "gc",
+        "relation": "BASED_AT",
+        "target": "bletchley",
+        "start_year": 1939,
+        "end_year": 1945,
+        "evidence": "Bletchley Park là cơ sở thời chiến của Trường Mật mã Chính phủ Anh."
+      },
+      {
+        "source": "gc",
+        "relation": "STUDIED",
+        "target": "enigma",
+        "start_year": null,
+        "end_year": null,
+        "evidence": "Các nhà phân tích tại đây nghiên cứu điện văn Đức mã hóa bằng Enigma."
+      }
+    ]
+  },
+  {
+    "page": "Rationing_in_the_United_Kingdom",
+    "nodes": [
+      {
+        "slug": "food",
+        "name": "Bộ Lương thực Anh",
+        "kind": "WartimeOrganization"
+      },
+      {
+        "slug": "ration",
+        "name": "Chế độ phân phối theo khẩu phần ở Anh",
+        "kind": "WartimePolicy"
+      },
+      {
+        "slug": "book",
+        "name": "Sổ tem phiếu ở Anh",
+        "kind": "WartimeDocument"
+      }
+    ],
+    "edges": [
+      {
+        "source": "food",
+        "relation": "ADMINISTERED",
+        "target": "ration",
+        "start_year": 1940,
+        "end_year": 1945,
+        "evidence": "Trong chiến tranh, Bộ Lương thực tổ chức phân phối thực phẩm theo khẩu phần."
+      },
+      {
+        "source": "ration",
+        "relation": "USED",
+        "target": "book",
+        "start_year": 1940,
+        "end_year": 1945,
+        "evidence": "Người mua xuất trình sổ tem phiếu để nhận phần hàng được phân phối."
+      }
+    ]
+  },
+  {
+    "page": "Manhattan_Project",
+    "nodes": [
+      {
+        "slug": "manhattan",
+        "name": "Dự án Manhattan",
+        "kind": "WartimeProject"
+      },
+      {
+        "slug": "groves",
+        "name": "Leslie Groves",
+        "kind": "WartimePerson"
+      },
+      {
+        "slug": "oppenheimer",
+        "name": "J. Robert Oppenheimer",
+        "kind": "WartimePerson"
+      },
+      {
+        "slug": "los-alamos",
+        "name": "Phòng thí nghiệm Los Alamos",
+        "kind": "WartimeOrganization"
+      }
+    ],
+    "edges": [
+      {
+        "source": "groves",
+        "relation": "DIRECTED",
+        "target": "manhattan",
+        "start_year": 1942,
+        "end_year": 1945,
+        "evidence": "Leslie Groves điều hành dự án trong những năm chiến tranh."
+      },
+      {
+        "source": "oppenheimer",
+        "relation": "DIRECTED",
+        "target": "los-alamos",
+        "start_year": 1943,
+        "end_year": 1945,
+        "evidence": "Oppenheimer phụ trách phòng thí nghiệm Los Alamos trong chiến tranh."
+      },
+      {
+        "source": "los-alamos",
+        "relation": "PART_OF",
+        "target": "manhattan",
+        "start_year": 1943,
+        "end_year": 1945,
+        "evidence": "Phòng thí nghiệm Los Alamos là một cơ sở nghiên cứu của dự án."
+      }
+    ]
+  },
+  {
+    "page": "United_Nations_Charter",
+    "nodes": [
+      {
+        "slug": "charter",
+        "name": "Hiến chương Liên Hợp Quốc",
+        "kind": "WartimeDocument"
+      },
+      {
+        "slug": "un",
+        "name": "Liên Hợp Quốc",
+        "kind": "WartimeOrganization"
+      }
+    ],
+    "edges": [
+      {
+        "source": "charter",
+        "relation": "SIGNED_DURING",
+        "target": "Ký Hiến chương Liên Hợp Quốc",
+        "start_year": 1945,
+        "end_year": 1945,
+        "evidence": "Đại diện 50 nước ký Hiến chương tại San Francisco vào tháng 6 năm 1945."
+      },
+      {
+        "source": "charter",
+        "relation": "ESTABLISHED",
+        "target": "un",
+        "start_year": 1945,
+        "end_year": 1945,
+        "evidence": "Hiến chương là văn kiện thành lập Liên Hợp Quốc."
+      }
+    ]
+  },
+  {
+    "page": "Viet_Minh",
+    "nodes": [
+      {
+        "slug": "viet-minh",
+        "name": "Việt Minh",
+        "kind": "WartimeOrganization"
+      }
+    ],
+    "edges": [
+      {
+        "source": "Hồ Chí Minh",
+        "relation": "LED_ORGANIZATION",
+        "target": "viet-minh",
+        "start_year": 1941,
+        "end_year": 1945,
+        "evidence": "Hồ Chí Minh lãnh đạo mặt trận Việt Minh trong cuộc đấu tranh giành độc lập."
+      }
+    ]
+  }
+]

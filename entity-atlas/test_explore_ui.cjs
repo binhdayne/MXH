@@ -1,6 +1,7 @@
 // Controller tests with DOM adapters. Real-browser layout is verified separately.
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs');
+const localization=require('./dist/vi-labels.js');
 const model=require('./dist/explore-model.js'),graph=require('./dist/graph-model.js'),data=require('./dist/graph.json');
 const html=fs.readFileSync(__dirname+'/dist/index.html','utf8');
 function setup(){
@@ -8,7 +9,7 @@ function setup(){
  const get=id=>{assert.ok(elements.has(id),'Missing HTML element '+id);return elements.get(id)};
  get('time-mode').value='year';get('time-speed').value='3000';
  const events={},timers=new Map();let next=1;
- const context=vm.createContext({ExploreModel:model,document:{getElementById:get,hidden:false,addEventListener:(type,fn)=>events[type]=fn},setInterval:(fn,ms)=>{const id=next++;timers.set(id,{fn,ms});return id},clearInterval:id=>timers.delete(id)});
+ const context=vm.createContext({ExploreModel:model,AtlasVietnamese:localization,document:{getElementById:get,hidden:false,addEventListener:(type,fn)=>events[type]=fn},setInterval:(fn,ms)=>{const id=next++;timers.set(id,{fn,ms});return id},clearInterval:id=>timers.delete(id)});
  vm.runInContext(fs.readFileSync(__dirname+'/dist/time-machine.js','utf8'),context);
  const overview={nodes:new Map(data.nodes.map(n=>[n.id,n])),options:{relations:{}},apply(){this.calls=(this.calls||0)+1;const year=get('overview-year').value;this.result=machine.render(data,year)}};
  const machine=new context.TimeMachine(overview);return {get,context,overview,machine,timers,events};
@@ -33,7 +34,9 @@ test('overview year frame respects kind and relation filters',()=>{
 });
 test('page assets and inspector fields are wired in the served HTML',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'duplicate element IDs');
- for(const id of ['edge-inspector','edge-variant','review-form','review-export','review-queue','review-filter','review-message',...model.criteria.map(k=>'check-'+k)])assert.ok(ids.includes(id),id);
+ for(const id of ['edge-inspector','edge-variant','edge-variants','edge-provenance','edge-excerpt','edge-quote','review-export','review-queue','review-filter'])assert.ok(ids.includes(id),id);
+ assert.ok(!ids.includes('edge-id'),'inspector omits internal record IDs');
+ assert.ok(!ids.includes('review-form'),'inspector no longer has a review form');
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
  for(const file of scripts)assert.ok(fs.existsSync(__dirname+'/dist/'+file),file);
  assert.ok(scripts.indexOf('explore-model.js')<scripts.indexOf('evidence.js'));
@@ -41,18 +44,34 @@ test('page assets and inspector fields are wired in the served HTML',()=>{
  assert.ok(scripts.indexOf('evidence.js')<scripts.indexOf('app.js'));
 });
 
-test('inspector opens original evidence, saves through form and reloads the local review',()=>{
- const {context,get}=setup(),values=new Map();context.localStorage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};
- const dialog=get('edge-inspector');dialog.querySelector=()=>({});dialog.showModal=()=>{dialog.open=true};dialog.close=()=>{dialog.open=false};
- get('review-form').reset=()=>{for(const k of ['reviewer-name','review-decision','review-note','review-suggestion'])get(k).value='';for(const k of model.criteria)get('check-'+k).checked=false};
+test('inspector opens evidence and preserves a previously saved local review',()=>{
+ const {context,get}=setup(),values=new Map();
+ context.localStorage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};
+ const dialog=get('edge-inspector');dialog.querySelector=()=>({});dialog.showModal=()=>{dialog.open=true};
+ const edge=data.edges.find(e=>e.relation==='LED_GOVERNMENT');
+ new model.ReviewStore(context.localStorage).save(edge,{
+  status:'approved',reviewer:'QA',note:'Đã đối chiếu.',suggestion:'',
+  checks:Object.fromEntries(model.criteria.map(key=>[key,true]))
+ });
  vm.runInContext(fs.readFileSync(__dirname+'/dist/evidence.js','utf8'),context);
  const inspector=new context.EdgeInspector(data,{LED_GOVERNMENT:'lãnh đạo chính phủ'});
- const edge=data.edges.find(e=>e.relation==='LED_GOVERNMENT');inspector.open(edge.id);
- assert.equal(dialog.open,true);assert.match(get('edge-identity').textContent,/Adolf Hitler → Nazi Germany/);assert.equal(get('edge-quote').textContent,edge.evidence);
- get('reviewer-name').value='QA tự động';get('review-note').value='Bản ghi kiểm thử trong bộ nhớ mô phỏng.';get('review-decision').value='approved';
- inspector.save();assert.match(get('review-message').textContent,/Chưa lưu/);
- for(const k of model.criteria)get('check-'+k).checked=true;inspector.save();assert.match(get('review-message').textContent,/Đã lưu/);
- const reloaded=new context.EdgeInspector(data,{});reloaded.open(edge.id);
- assert.equal(get('reviewer-name').value,'QA tự động');assert.equal(get('review-decision').value,'approved');assert.equal(reloaded.store.get(edge).stale,false);
- assert.match(get('review-summary').textContent,/Đã đối chiếu 1/);assert.ok(edge.human_review_pending,'original graph must retain pending status');
+ inspector.open(edge.id);
+ assert.equal(dialog.open,true);
+ assert.match(get('edge-identity').textContent,/Adolf Hitler → Nazi Germany/);
+ assert.equal(get('edge-quote').textContent,edge.evidence.trim());
+ assert.equal(get('edge-excerpt').hidden,false);
+ const election=data.edges.find(item=>item.method==='table'&&item.evidence==='Nannie Penn (Communist) 0.2%');
+ inspector.open(election.id);
+ assert.equal(get('edge-excerpt-title').textContent,'Kết quả bầu cử');
+ assert.equal(get('edge-quote').textContent,'Nannie Penn (Đảng Cộng sản) · 0,2% số phiếu');
+ assert.equal(election.evidence,'Nannie Penn (Communist) 0.2%');
+ assert.equal(localization.evidenceExcerpt({method:'table',evidence:'Labour | Richard Adams | 19,782'}).text,
+  'Richard Adams (Đảng Lao động) · 19.782 phiếu');
+ const noExcerpt=data.edges.find(item=>!item.evidence?.trim());
+ inspector.open(noExcerpt.id);
+ assert.equal(get('edge-excerpt').hidden,true);
+ assert.equal(get('edge-quote').textContent,'');
+ assert.equal(inspector.store.get(edge).reviewer,'QA');
+ assert.match(get('review-summary').textContent,/Đã đối chiếu 1/);
+ assert.ok(edge.human_review_pending,'original graph must retain pending status');
 });

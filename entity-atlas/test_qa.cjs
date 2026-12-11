@@ -25,7 +25,7 @@ test('different question yields a different grounded answer',()=>{
 });
 test('community membership is read from snapshot',()=>{const a=ask('Hitler thuộc cộng đồng nào?');assert.equal(a.kind,'community');assert.match(a.text,new RegExp('cộng đồng '+(qa.nodes.get(hitler).community+1)))});
 test('global ranking and statistics answer without calling an API',()=>{
- assert.equal(ask('Ai có PageRank cao nhất?').kind,'ranking');assert.match(ask('Mạng có bao nhiêu nút và cạnh?').text,/6643/);
+ assert.equal(ask('Ai có PageRank cao nhất?').kind,'ranking');assert.match(ask('Mạng có bao nhiêu nút và cạnh?').text,new RegExp(String(data.stats.edges)));
 });
 test('timeline includes events and tenures active in the requested year',()=>{const a=ask('Dòng thời gian của Hitler năm 1941');assert.equal(a.kind,'timeline');assert.ok(a.context.every(e=>e.year===1941||e.start_year<=1941&&1941<=e.end_year));assert.ok(a.context.some(e=>e.relation==='LED_GOVERNMENT'))});
 test('year-limited path does not mix 1941 and 1943',()=>assert.equal(ask('Hitler và Stalin có liên hệ gì năm 1941?').kind,'not_found'));
@@ -94,4 +94,106 @@ test('leadership questions and year filters retrieve the sourced leadership edge
  const a=ask('Hitler lãnh đạo nước nào?');assert.equal(a.kind,'relations');assert.equal(a.context.length,1);assert.equal(a.context[0].relation,'LED_GOVERNMENT');
  for(const year of [1939,1941,1945]){const b=ask('Hitler với nước Đức có mối quan hệ gì năm '+year);assert.equal(b.direct,true);assert.equal(b.context[0].relation,'LED_GOVERNMENT')}
  const incoming=ask('Ai lãnh đạo Germany năm 1941?');assert.equal(incoming.context[0].source,'Adolf Hitler');assert.equal(incoming.context[0].target,'Nazi Germany');
+});
+
+test('localized graph renders translated names and accepts both source and Vietnamese names',()=>{
+ const {localizeGraph}=require('./dist/vi-labels.js');
+ const {makeIndex}=require('./dist/name-search.js');
+ const {countryOf}=require('./dist/historical-map.js');
+ const localized=localizeGraph(data),engine=new GraphQA(localized);
+ const find=makeIndex(localized.nodes,engine.names);
+ const result=engine.answer('Hitler tuyên chiến với ai năm 1941?',hitler);
+ assert.equal(result.context[0].source,'Adolf Hitler');
+ assert.equal(result.context[0].target,'Hoa Kỳ');
+ assert.equal(find('Cairo Conference')[0].id,id('Cairo Conference'));
+ assert.equal(find('Hội nghị Cairo')[0].id,id('Cairo Conference'));
+ assert.equal(find('Republican')[0].name,'Đảng Cộng hòa');
+ assert.deepEqual(engine.mentions('Soviet Union').ids,engine.mentions('Liên Xô').ids);
+ assert.equal(countryOf(find('Liên Xô')[0]),'SU');
+ assert.equal(data.nodes.find(n=>n.id===id('United States')).name,'United States');
+});
+
+test('answer graph contains exactly the cited edges and their endpoints',()=>{
+ for(const question of ['Hitler và Stalin có mối liên hệ gì?', 'Hitler với nước Đức có mối quan hệ gì?', 'Hitler tuyên chiến với ai năm 1941?']){
+  const answer=ask(question);
+  const graph=qa.evidenceGraph(answer);
+  assert.ok(graph.edges.length,question);
+  assert.deepEqual(graph.edges.map(edge=>edge.id),answer.context.map(citation=>citation.edge_id));
+  assert.deepEqual(new Set(graph.nodes.map(node=>node.id)),new Set(graph.edges.flatMap(edge=>[edge.source,edge.target])));
+ }
+ const graph=qa.evidenceGraph(ask('PageRank của Hitler là bao nhiêu?'));
+ assert.deepEqual(graph,{nodes:[],edges:[],focus:null});
+});
+
+test('profile prompts return a short sourced introduction and remember a referenced subject',()=>{
+ const {localizeGraph}=require('./dist/vi-labels.js');
+ const engine=new GraphQA(localizeGraph(data));
+ const profile=engine.answer('Adof Hitler là ai?',stalin);
+ assert.equal(profile.kind,'profile');
+ assert.equal(profile.profileId,hitler);
+ assert.equal(profile.focusId,hitler);
+ assert.equal(profile.context.length,3);
+ assert.match(profile.text,/Đức Quốc xã giai đoạn 1933–1945 \[1\]/);
+ assert.match(profile.text,/Hoa Kỳ năm 1941 \[3\]/);
+ assert.equal(engine.evidenceGraph(profile).focus,hitler);
+ const follow=engine.answer('Ông ấy có liên hệ gì với Stalin?',stalin,undefined,profile.focusId);
+ assert.equal(follow.kind,'path');
+ assert.equal(follow.start,hitler);
+ assert.equal(follow.target,stalin);
+ assert.equal(follow.focusId,hitler);
+ assert.equal(engine.answer('Ông ấy có liên hệ gì với Stalin?',stalin).kind,'clarify');
+ assert.equal(engine.answer('Giới thiệu Harry Potter',hitler,undefined,hitler).kind,'clarify');
+ assert.equal(engine.answer('Liên Xô là gì?',hitler).profileId,id('Soviet Union'));
+});
+
+test('long party names take precedence over standalone Vietnamese country aliases',()=>{
+ const localized=require('./dist/vi-labels.js').localizeGraph(data);
+ const engine=new GraphQA(localized);
+ const query='Liên Xô có liên quan gì đến Đảng Lao động Mỹ';
+ assert.deepEqual(engine.mentions(query),{ids:[id('Soviet Union'),id('American Labor')],ambiguous:[]});
+ assert.ok(['path','not_found'].includes(engine.answer(query,hitler).kind));
+ assert.deepEqual(engine.mentions('Mỹ có quan hệ gì với Đức?').ids,[id('United States'),id('Nazi Germany')]);
+ assert.deepEqual(engine.mentions('Hitler đã tuyên chiến với Mỹ năm 1941?').ids,[hitler,id('United States')]);
+ assert.ok(engine.mentions('Đảng Lao động là ai?').ambiguous.length>1);
+});
+
+test('natural people-list questions share sourced paths and preserve specific relation filters',()=>{
+ for(const question of ['Adolf Hitler có liên quan đến những ai', 'Hitler có liên hệ với ai?',
+  'Những ai liên quan đến Hitler?', 'Hitler kết nối với những chính khách nào?']){
+  const a=ask(question);
+  assert.equal(a.kind,'relations',question);
+  assert.equal(a.title,'Chính khách liên hệ gián tiếp',question);
+  assert.match(a.text,/Joseph Stalin/);
+  assert.ok(a.context.length>1&&a.context.length<=10);
+  assert.ok(a.context.every(edge=>edge.url));
+  assert.equal(qa.evidenceGraph(a).focus,hitler);
+ }
+ const direct=ask('Liên Xô có liên quan đến những ai?');
+ assert.equal(direct.title,'Chính khách liên hệ trực tiếp');
+ assert.ok(direct.context.every(edge=>edge.source==='Soviet Union'||edge.target==='Soviet Union'));
+ const filtered=ask('Hitler có quan hệ với những ai năm 1941?');
+ assert.equal(filtered.kind,'not_found');
+ const specific=ask('Hitler tuyên chiến với ai năm 1941?');
+ assert.deepEqual(specific.context.map(edge=>edge.relation),['DECLARED_WAR_ON']);
+});
+
+test('historical events expose sourced locations and participants',()=>{
+ const location=ask('Trân Châu Cảng ở đâu?');
+ assert.equal(location.kind,'relations');
+ assert.equal(location.context[0].relation,'OCCURRED_AT');
+ assert.match(location.text,/Hawaii/);
+ const participants=ask('Ai tham gia Cuộc tấn công Trân Châu Cảng?');
+ assert.equal(participants.kind,'relations');
+ assert.deepEqual(new Set(participants.context.map(edge=>edge.source)),new Set(['United States','Empire of Japan']));
+});
+
+test('Vietnamese roster questions return all recorded Republican-NPL nominations',()=>{
+ const engine=new GraphQA(require('./dist/vi-labels.js').localizeGraph(data));
+ for(const wording of ['có những ai','gồm những ai','có ai']){
+  const reply=engine.answer('Cộng hòa–Liên đoàn Phi đảng phái '+wording,hitler);
+  assert.equal(reply.kind,'relations');
+  assert.deepEqual(new Set(reply.context.map(e=>e.target)),new Set(['William Lemke','Usher L. Burdick']));
+  assert.equal(reply.context.length,4);
+  assert.ok(reply.context.every(e=>e.relation==='NOMINATES_CANDIDATE'&&e.url));
+ }
 });

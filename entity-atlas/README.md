@@ -17,9 +17,15 @@ Mở http://127.0.0.1:8765. Tìm tên hoặc bấm một nút để xem hồ sơ
 ## Khám phá đồ thị
 
 - **Mạng quan hệ:** bố trí bằng lực đẩy và chống va chạm giữa các nút. Nhãn tự chọn vị trí đủ chỗ; rê chuột lên nút để đọc tên đầy đủ. Rê chuột lên đường nối để xem loại quan hệ (tiếng Việt và mã cạnh), hai đầu mút, chiều, năm và dấu. Nếu nhiều bản ghi cùng nối hai nút, tooltip liệt kê tối đa ba bản ghi và thông báo số còn lại. Kéo một nút để tách vị trí, kéo nền để di chuyển, cuộn chuột hoặc dùng nút +/− để phóng to, thu nhỏ.
-- **Toàn cảnh mạng:** mặc định hiển thị đủ 2.750 nút và 6.643 cạnh, gồm cả nút cô lập. Có thể lọc loại thực thể, cộng đồng, loại quan hệ, dấu và năm; số nút/cạnh đang hiển thị luôn được cập nhật. Khi lọc quan hệ hoặc năm, chỉ giữ các nút tham gia cạnh phù hợp.
+- **Toàn cảnh mạng:** mặc định hiển thị đủ 3.122 nút và 7.117 cạnh, gồm cả nút cô lập. Có thể lọc loại thực thể, cộng đồng, loại quan hệ, dấu và năm; số nút/cạnh đang hiển thị luôn được cập nhật. Khi lọc quan hệ hoặc năm, chỉ giữ các nút tham gia cạnh phù hợp.
+- **Chủ đề Wikipedia:** `dist/wiki-topics.json` bổ sung 30 thực thể và 25 cạnh về dân thường, khoa học, văn kiện, hậu phương, Việt Nam và hải chiến. Mỗi cạnh dẫn tới bài viết dùng để biên soạn.
+- **Dữ liệu lịch sử mở rộng:** 18 nút sự kiện mới, 18 địa điểm, 3 chính phủ và 1 nhân vật, với 64 cạnh `OCCURRED_AT`, `PARTICIPATED_IN` và `PROCLAIMED_AT`. Các cạnh này mang dấu bối cảnh và có bằng chứng nguồn. Chúng được ghép vào snapshot Atlas sau khi xuất Neo4j và chưa thuộc mẫu đánh giá precision của đồ án. Danh sách bên tham gia phản ánh những bên hiện có trong dữ liệu Atlas.
 - Tìm tên trong toàn cảnh để đưa nút vào giữa màn hình. Nếu nút nằm ngoài bộ lọc, ứng dụng xóa bộ lọc để hiển thị nút đó. Bấm nút để xem chỉ số và láng giềng; bấm **Mở hồ sơ** hoặc bấm đúp nút để mở hồ sơ chi tiết. Bấm cạnh để đọc quan hệ và nguồn.
 - **Vừa khung** đưa mạng vào khung nhìn; **Bố trí lại** khôi phục bố cục; **Mở rộng** mở khung lớn, Escape để thu gọn. Khi canvas được chọn, dùng +/−, các phím mũi tên và phím 0 để điều khiển.
+
+Trang mở đầu **Tìm hiểu Thế chiến II** có tám nhóm chủ đề, nguồn tham khảo và tra cứu trực tiếp Wikipedia tiếng Việt/Anh. Yêu cầu tìm kiếm được trình duyệt gửi tới Wikipedia khi bấm tra cứu. **Toàn cảnh mạng** là mục khám phá tập dữ liệu quan hệ chính trị hiện có. Chọn một kết quả tìm kiếm, bấm đúp vào một nút hoặc bấm **Mở hồ sơ** trong khung chi tiết để xem hồ sơ thực thể. Trong hồ sơ, bấm **Quay lại toàn cảnh** để trở về đồ thị toàn mạng. Mục **Hỏi đáp** lưu các lượt trao đổi trong phiên hiện tại. Hỏi “Adolf Hitler là ai?” để xem phần giới thiệu dựa trên tối đa ba quan hệ có nguồn. Câu nối tiếp như “Ông ấy có liên hệ gì với Stalin?” dùng thực thể đã xác định trong cuộc hội thoại. Khung đồ thị mặc định ẩn, tự mở khi câu trả lời có cạnh được trích và có thể đóng bằng nút ở góc trên bên phải. Bấm **Xem đồ thị** ở lượt trước để mở lại kết quả tương ứng. Câu trả lời chỉ có chỉ số sẽ không tự mở khung đồ thị.
+
+Bố cục web dùng các thành phần HTML/CSS của [Tabler Core 1.4.0](https://github.com/tabler/tabler), lưu tại `dist/vendor/tabler/`. Mục **Dữ liệu & đánh giá** đọc số liệu từ `dist/audit_stats.json` và nhật ký mô hình từ `dist/model_status.json`. Khi có kết quả đối chiếu mới, cập nhật bản sao của `evaluation/audit_stats.json` trong `dist/` trước khi phát hành web.
 
 Giao diện dùng Canvas và [D3 7.9.0](https://d3js.org/d3-force) được lưu trong `dist/vendor/`, không phụ thuộc CDN khi chạy. Bố cục toàn mạng được tính sẵn theo các cộng đồng để tránh chạy mô phỏng lớn khi mở trang; vị trí và khoảng cách trên hình chỉ phục vụ hiển thị, không thay đổi cạnh hay các chỉ số phân tích.
 
@@ -42,11 +48,9 @@ Trong **Toàn cảnh mạng**, chọn năm bằng thanh trượt hoặc bấm **
 
 Bố cục giữ cùng hệ tọa độ khi đổi năm. Các điểm PageRank, k-core và cộng đồng hiển thị là chỉ số toàn mạng, chưa tính lại theo năm.
 
-Bấm cạnh trên mạng lân cận/toàn cảnh hoặc nút **Kính lúp & duyệt cạnh** trong danh sách bằng chứng để mở hộp đối chiếu. Hộp hiển thị các bản ghi giữa cùng cặp node, đoạn trích, URL, phương pháp, thời gian và trạng thái gốc. Không có đoạn trích thì hiển thị rõ là thiếu; không tự tạo bằng chứng.
+Bấm cạnh trên mạng lân cận/toàn cảnh hoặc nút **Xem bằng chứng** trong danh sách bằng chứng để mở hộp đối chiếu. Hộp hiển thị thực thể, loại quan hệ, thời gian, dấu, liên kết Wikipedia và trích dẫn nếu có. Khi một cặp có nhiều quan hệ, dùng danh sách chọn để xem từng bản ghi.
 
-Nhập tên người duyệt, ghi chú, kết luận **Đã đối chiếu / Cần sửa / Không chấp nhận** và đề xuất sửa nếu cần. Kết luận Đã đối chiếu yêu cầu xác nhận đủ nguồn, thực thể, quan hệ và thời gian. Bản duyệt là ghi chú do người dùng nhập, không phải chứng nhận tự động về tính đúng đắn.
-
-Trong **Dữ liệu & đánh giá**, hàng chờ hỗ trợ tìm, lọc trạng thái, phân trang và **Xuất bản duyệt JSON**. Lịch sử sửa kết luận được giữ nguyên. Ghi chú lưu bằng localStorage trên đúng trình duyệt/origin; không đồng bộ giữa máy, không cập nhật Neo4j/graph và không tự sửa cờ human_review_pending. Xuất JSON để hai sinh viên đối chiếu độc lập. Nếu nội dung bằng chứng/thời gian/đầu mút thay đổi, bản duyệt được đánh dấu cần duyệt lại. Nếu trình duyệt chặn lưu hoặc hết dung lượng, ứng dụng thông báo; cần xuất tệp để tránh mất kết quả. Số cạnh đã duyệt không phải precision/recall của graph.
+Trong **Dữ liệu & đánh giá**, danh sách cạnh hỗ trợ tìm kiếm, lọc trạng thái, phân trang và xuất JSON cho các bản duyệt đã lưu trên trình duyệt. Khi nội dung cạnh thay đổi, bản duyệt cũ được đánh dấu cần duyệt lại.
 
 ### Bản đồ sự kiện
 
@@ -89,6 +93,8 @@ $env:ATLAS_LLM_BACKEND = 'llama'
 python server.py
 ```
 
+Atlas tự phát hiện Qwen đang chạy qua llama.cpp hoặc Ollama cục bộ. Biến `ATLAS_LLM_BACKEND` cho phép chọn một dịch vụ cụ thể.
+
 Có thể thay bằng Ollama:
 
 ```powershell
@@ -98,6 +104,21 @@ python server.py
 ```
 
 Bản Sites phục vụ giao diện và snapshot tĩnh. Trích xuất và sinh câu trả lời Qwen dùng bản cục bộ qua server.py. Trọng số không đưa lên Git hoặc ZIP. `Start-App.ps1 -RuntimeDirectory 'đường dẫn runtime'` cho phép dùng lại trọng số đã tải. Log ở `.logs/`.
+
+## API mô hình cho Hỏi đáp trên localhost
+
+Atlas hỗ trợ nhà cung cấp có HTTPS Chat Completions. Ví dụ cấu hình [Ministral 3 8B trên Mistral API](https://docs.mistral.ai/models/ministral-3-8b-25-12). Trên Windows, chạy `python server.py --mistral --port 8766` trong thư mục dự án. Python hỏi khóa và mở bản API ở cổng 8766. Nếu cần cấu hình thủ công hoặc dùng nhà cung cấp khác, dùng mẫu bên dưới.
+
+```powershell
+$env:ATLAS_LLM_BACKEND = 'api'
+$env:ATLAS_API_BASE_URL = 'https://api.mistral.ai/v1'
+$env:ATLAS_API_MODEL = 'ministral-8b-2512'
+$secret = Read-Host 'API key của Mistral' -AsSecureString
+$env:ATLAS_API_KEY = [pscredential]::new('atlas', $secret).GetNetworkCredential().Password
+python server.py
+```
+
+Khóa chỉ có trong môi trường của phiên máy chủ. Với nhà cung cấp khác, đổi URL cơ sở, tên model và khóa tương ứng. Khi bấm **Diễn giải bằng AI**, Atlas gửi câu hỏi cùng các dữ kiện trích từ những cạnh đã kiểm tra đến API. Câu trả lời tức thì và đồ thị tiếp tục chạy cục bộ. Làm giàu dữ liệu từ văn bản tiếp tục dùng Qwen cục bộ.
 
 ## Pipeline chạy lại
 
@@ -109,7 +130,7 @@ python enrich_batch.py --split held_out --limit 3
 python -m unittest test_graph.py
 ```
 
-Kết quả batch lưu raw của mô hình, đề xuất qua kiểm tra, đề xuất bị loại và thời gian. Không tự ghi đề xuất vào Neo4j. `apply_reviewed.py` chỉ nhận tệp có người duyệt, ID hai đầu và bằng chứng. Sau khi nạp chạy `python export_graph.py`, rồi `python analyze.py`. Endpoint mặc định HTTP 127.0.0.1:17474, database neo4j, theo cấu hình cục bộ đã có của đồ án. Instance khác cần cấu hình endpoint và xác thực tương ứng.
+Kết quả batch lưu raw của mô hình, đề xuất qua kiểm tra, đề xuất bị loại và thời gian. Không tự ghi đề xuất vào Neo4j. `apply_reviewed.py` chỉ nhận tệp có người duyệt, ID hai đầu và bằng chứng. Sau khi nạp chạy `python export_graph.py`, rồi `python expand_history.py`, `python analyze.py` và `node build_layout.cjs`. Endpoint mặc định HTTP 127.0.0.1:17474, database neo4j, theo cấu hình cục bộ đã có của đồ án. Instance khác cần cấu hình endpoint và xác thực tương ứng.
 
 ## Định nghĩa chỉ số
 
@@ -137,9 +158,9 @@ Kết quả phân biệt cạnh trực tiếp với đường liên hệ gián t
 Đây là hỏi đáp theo các mẫu truy vấn có kiểm soát trên graph, không phải mô hình sinh ngôn ngữ trên cloud. Các câu chưa hỗ trợ, tên trùng và đường đi thiếu bằng chứng được thông báo rõ. Nhập tên hai thực thể trực tiếp trong câu hỏi, ví dụ “Hitler và Stalin có mối liên hệ gì?”. Có thể hỏi “Quan hệ với Stalin” để dùng thực thể hồ sơ đang mở làm đầu còn lại. Câu hỏi trống sẽ yêu cầu nhập nội dung.
 
 
-Nút **Diễn giải với Qwen** chỉ hiện trên localhost sau khi có kết quả đường đi. Bản web không hiển thị nút gọi dịch vụ cục bộ không thể truy cập. Kiểm thử hỏi đáp: `node --test test_qa.cjs` (Node.js 18+).
+Nút **Diễn giải bằng AI** chỉ hiện trên localhost sau khi có kết quả đường đi hoặc hồ sơ có cạnh nguồn. Bản web không hiển thị nút gọi dịch vụ cục bộ không thể truy cập. Kiểm thử hỏi đáp: `node --test test_qa.cjs` (Node.js 18+).
 
-Client truy xuất đường ngắn nhất tối đa 4 cạnh. Server tự truy xuất lại bằng ID trong snapshot, không tin context client gửi. Cạnh giữ chiều gốc ngay cả khi BFS đi ngược. Qwen nhận bằng chứng truy xuất; server kiểm tra số citation có thuộc context. Kiểm tra số citation không bảo đảm đúng ngữ nghĩa. Khi không có đường đi, server từ chối trả lời dựa trên graph.
+Client truy xuất đường ngắn nhất tối đa 4 cạnh. Máy chủ xác minh ID cạnh trong snapshot và dùng đúng thứ tự bằng chứng đang hiển thị. Với hồ sơ, các cạnh phải thuộc thực thể được hỏi. Cạnh giữ chiều gốc ngay cả khi BFS đi ngược. Qwen nhận bằng chứng truy xuất; server kiểm tra số citation có thuộc context. Kiểm tra số citation không bảo đảm đúng ngữ nghĩa. Khi không có đường đi, server từ chối trả lời dựa trên graph.
 
 Đây là GraphRAG theo đường đi trên đồ thị tri thức cục bộ, không phải toàn bộ pipeline Microsoft GraphRAG. Hai đầu của đường liên hệ được xác định từ các tên nhận diện trong câu hỏi.
 
@@ -157,7 +178,7 @@ Công cụ chấm raw, exact match tên/type thực thể và source/target/type
 
 ## Cấu trúc
 
-`dist/`: giao diện và snapshot. `graph_core.py`: truy xuất và validation. `server.py`: HTTP/API model bridge. `analyze.py`: SNA. `collect_corpus.py`, `enrich_batch.py`, `evaluate.py`: corpus và đánh giá. `apply_reviewed.py`, `export_graph.py`: Neo4j. `test_graph.py`: kiểm tra giới hạn bước, đường đi ngược, thành phần rời và kiểm định bằng chứng.
+`dist/`: giao diện và snapshot. `expand_history.py`: ghép danh mục lịch sử từ `dist/historical-expansion.json` và `dist/battles.json` vào snapshot bằng ID ổn định, có thể chạy lại sau mỗi lần xuất Neo4j. `graph_core.py`: truy xuất và validation. `server.py`: HTTP/API model bridge. `analyze.py`: SNA. `collect_corpus.py`, `enrich_batch.py`, `evaluate.py`: corpus và đánh giá. `apply_reviewed.py`, `export_graph.py`: Neo4j. `test_graph.py`: kiểm tra giới hạn bước, đường đi ngược, thành phần rời và kiểm định bằng chứng.
 
 ## Nguồn
 
@@ -167,3 +188,23 @@ Công cụ chấm raw, exact match tên/type thực thể và source/target/type
 - Runtime: https://github.com/ggml-org/llama.cpp
 - Thuật toán: https://networkx.org/documentation/stable/reference/algorithms/index.html
 - Ghi công Wikipedia: `NOTICE.md`, URL phiên bản trên bản ghi và `evaluation/sources.json`.
+
+## Thu thập Wikipedia và tra cứu nội bộ
+
+Chạy `python crawl_wikipedia.py` để tải lại các bài hạt giống và đối chiếu liên kết tiểu sử trong infobox. Kết quả ở `dist/wiki-crawl.json`. Sau đó chạy lần lượt `python expand_history.py`, `python analyze.py` và `node build_layout.cjs`. Cạnh chỉ huy lấy từ ô “Commanders and leaders”, cạnh tác giả từ ô “Author”. Đoạn mở đầu của bài được lưu trong hồ sơ kèm URL ghi công. Khi mở ứng dụng, phần tìm kiếm và hồ sơ đọc bản dữ liệu cục bộ.
+
+## Minh chứng theo tiêu chí cuối kỳ
+
+| Tiêu chí | Minh chứng trong Atlas |
+|---|---|
+| Thu thập Wikipedia | 52 bài hạt giống trong wiki-crawl.json cùng các bài tiểu sử liên kết. Corpus NLP riêng có 24 đoạn từ 4 bài, chia theo bài thành 12 đoạn phát triển và 12 đoạn giữ riêng. |
+| Nhận dạng thực thể và quan hệ | Qwen2.5-3B-Instruct sinh đề xuất từ văn bản. graph_core.py kiểm tra kiểu thực thể, chiều quan hệ, dấu, năm và trích dẫn nguyên văn. Bảng Wikipedia được trích bằng bộ quy tắc riêng. |
+| Chất lượng | evaluation/graph_sample.csv gồm 297 cạnh thuộc 37 loại cho hai người duyệt độc lập. evaluate.py đo precision, recall, F1 sau khi có nhãn chuẩn văn bản. Kết quả đối chiếu trước đây 200/200 chỉ áp dụng cho hai loại cạnh bầu cử. |
+| Khoảng cách và thế giới nhỏ | 21 thành phần. Trong 44,57% cặp nút đến được nhau, khoảng cách trung bình là 3,000. Thành phần lớn nhất có 1.966 nút và trung bình 2,856 bước. Chỉ số sigma so với đối chứng bảo toàn bậc là 1,035. |
+| Xếp hạng, cộng đồng và hạt nhân | Trang Phân tích mạng hiển thị PageRank, PageRank cạnh dương và 58 cộng đồng Louvain, modularity 0,747. Hạt nhân mỗi cộng đồng chọn theo PageRank cao nhất trong nhóm. Hồ sơ hiển thị cả k-core. |
+| Mô hình nhỏ và GraphRAG | Qwen2.5-3B-Instruct có 3,09 tỷ tham số. GraphStore truy xuất đường đi tối đa 4 bước, giữ ID và nguồn từng cạnh rồi cấp dữ kiện cho mô hình diễn giải. |
+| Ứng dụng chân dung toàn cảnh | Hồ sơ hiển thị mạng lân cận, các chỉ số, dòng thời gian, trích dẫn và đường liên hệ 2–3 bước. Phạm vi danh sách đích phụ thuộc bộ lọc và giới hạn nút hiện dùng. |
+
+**Kịch bản trình bày.** Mở *Nhật ký Anne Frank*, đặt *Số bước* bằng 3 rồi chọn *Amsterdam* trong *Đường liên hệ nhiều bước*. Đọc các cạnh theo chiều gốc: Anne Frank viết nhật ký, Anne Frank ẩn náu tại ngôi nhà và ngôi nhà nằm tại Amsterdam. Bấm *Bằng chứng* để kiểm tra từng bước. Trang *Phân tích mạng* trình bày các kết quả toàn mạng trên cùng bộ dữ liệu.
+
+Ở lần chạy Qwen trên câu mở đầu bài Nhật ký Anne Frank, mô hình trả 8 bản ghi thực thể và đề xuất 2 cạnh. Bộ kiểm tra loại cả 2. Xem đầu vào, đầu ra thô và lý do tại `evaluation/qwen_wiki_diary.json`. Đây là ca kiểm tra chức năng, chưa dùng để ước lượng precision.

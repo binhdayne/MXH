@@ -4,7 +4,7 @@ from collections import deque
 from pathlib import Path
 
 ROOT=Path(__file__).parent
-ENTITY_TYPES={"Person","Party","Government","Event"}
+ENTITY_TYPES={"Person","Party","Government","Event","Place","Organization","Document","Vessel","Project","Technology","Policy","Crisis"}
 RELATIONS={
  "ATTENDED":None,"SIGNED":None,"REPRESENTED":None,"LED_GOVERNMENT":None,
  "LED_PARTY":None,"MILITARY_PACT":1,"NON_AGGRESSION_PACT":1,
@@ -26,10 +26,35 @@ DOMAIN_RANGE={
  'CALLED_FOR_RESISTANCE_AGAINST':({'Person','Government'},{'Government'}),
 }
 
+HISTORICAL_RELATIONS = {
+    "WROTE": ({'Person'}, {'Document'}),
+    "HID_AT": ({'Person'}, {'Place'}),
+    "LOCATED_IN": ({'Place', 'Organization'}, {'Place'}),
+    "PRESERVED": ({'Organization', 'Person'}, {'Document'}),
+    "COMMANDED": ({'Person'}, {'Vessel', 'Organization'}),
+    "COMMANDED_AT": ({'Person'}, {'Event'}),
+    "WORKED_AT": ({'Person'}, {'Place', 'Organization'}),
+    "BASED_AT": ({'Organization'}, {'Place'}),
+    "STUDIED": ({'Organization', 'Person'}, {'Technology'}),
+    "ADMINISTERED": ({'Government', 'Organization'}, {'Policy'}),
+    "USED": ({'Organization', 'Person', 'Policy'}, {'Technology', 'Document'}),
+    "DIRECTED": ({'Person'}, {'Organization', 'Project'}),
+    "PART_OF": ({'Organization'}, {'Organization', 'Project'}),
+    "SIGNED_DURING": ({'Document'}, {'Event'}),
+    "ESTABLISHED": ({'Government', 'Document', 'Person'}, {'Government', 'Organization'}),
+    "LED_ORGANIZATION": ({'Person'}, {'Organization'}),
+    "OCCURRED_AT": ({'Crisis', 'Event'}, {'Place'}),
+    "PARTICIPATED_IN": ({'Vessel', 'Government', 'Organization', 'Person'}, {'Event'}),
+    "PROCLAIMED_AT": ({'Person'}, {'Event'}),
+}
+DOMAIN_RANGE.update(HISTORICAL_RELATIONS)
+RELATIONS.update(dict.fromkeys(HISTORICAL_RELATIONS))
+
 class GraphStore:
  def __init__(self,path=None):
   self.data=json.loads(Path(path or ROOT/'dist/graph.json').read_text(encoding='utf8'))
   self.nodes={n['id']:n for n in self.data['nodes']}
+  self.edges={e['id']:e for e in self.data['edges']}
   self.adj={i:[] for i in self.nodes}
   for e in self.data['edges']:
    self.adj[e['source']].append(e)
@@ -56,11 +81,54 @@ class GraphStore:
   path=self.path(start,target)
   if path is None:raise ValueError('Không có đường đi trong 4 bước. Không đủ bằng chứng để trả lời.')
   if not path:raise ValueError('Hãy chọn hai thực thể khác nhau.')
+  return self.citations(path)
+
+ def profile_context(self,node_id,edge_ids):
+  if not isinstance(node_id,str) or node_id not in self.nodes:
+   raise ValueError('Không tìm thấy thực thể.')
+  if (not isinstance(edge_ids,list) or not 1<=len(edge_ids)<=3
+      or not all(isinstance(edge_id,str) for edge_id in edge_ids)
+      or len(set(edge_ids))!=len(edge_ids)):
+   raise ValueError('Cần từ một đến ba cạnh nguồn khác nhau cho hồ sơ.')
+  incident={edge['id']:edge for edge in self.adj[node_id]}
+  if any(edge_id not in incident for edge_id in edge_ids):
+   raise ValueError('Cạnh nguồn không thuộc hồ sơ này.')
+  return self.citations([incident[edge_id] for edge_id in edge_ids])
+
+ def path_context(self,start,target,edge_ids):
+  if not isinstance(start,str) or not isinstance(target,str) or start==target or start not in self.nodes or target not in self.nodes:
+   raise ValueError('Hãy chọn hai thực thể khác nhau có trên đồ thị.')
+  if (not isinstance(edge_ids,list) or not 1<=len(edge_ids)<=20
+      or not all(isinstance(edge_id,str) and edge_id in self.edges for edge_id in edge_ids)
+      or len(set(edge_ids))!=len(edge_ids)):
+   raise ValueError('Danh sách cạnh nguồn không hợp lệ.')
+  edges=[self.edges[edge_id] for edge_id in edge_ids]
+  if all({edge['source'],edge['target']}=={start,target} for edge in edges):
+   return self.citations(edges)
+  if len(edges)<=4:
+   current=start
+   seen={start}
+   for edge in edges:
+    if edge['source']==current:
+     current=edge['target']
+    elif edge['target']==current:
+     current=edge['source']
+    else:
+     break
+    if current in seen:
+     break
+    seen.add(current)
+   else:
+    if current==target:
+     return self.citations(edges)
+  raise ValueError('Các cạnh nguồn không nối hai thực thể được hỏi.')
+
+ def citations(self,edges):
   return [dict(citation=i+1,source=self.nodes[e['source']]['name'],
     target=self.nodes[e['target']]['name'],relation=e['relation'],year=e.get('year'),
     start_year=e.get('start_year'),end_year=e.get('end_year'),start_date=e.get('start_date'),end_date=e.get('end_date'),
     sign=e.get('sign'),url=e.get('wiki_url'),evidence=e.get('evidence'),event=e.get('event'),edge_id=e['id'])
-    for i,e in enumerate(path)]
+    for i,e in enumerate(edges)]
 
 def validate_proposal(proposal,text):
  """No automatic acceptance: exact source spans plus a constrained ontology."""

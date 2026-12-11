@@ -1,0 +1,12 @@
+.name-field{display:block;position:relative}
+.name-suggestions,#results.name-suggestions,#overview-results.name-suggestions{
+ position:absolute;top:auto;left:0;right:0;z-index:30;width:100%;
+ max-height:290px;overflow:auto;background:white;color:#15332a;
+ border:1px solid #cbdad1;border-radius:8px;
+ box-shadow:0 9px 24px #102e2426;text-align:left;
+}
+.name-suggestions[hidden]{display:none}
+.name-suggestions [role=option]{padding:10px 12px;border-bottom:1px solid #e5ece7;cursor:pointer;overflow-wrap:anywhere}
+.name-suggestions [role=option]:hover,.name-suggestions [role=option][aria-selected=true]{background:#e5f1e9}
+.name-suggestions strong,.name-suggestions small{display:block}
+.name-suggestions small{margin-top:4px;color:#4c685c;font-size:.8rem}

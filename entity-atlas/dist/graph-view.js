@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-const colors={WartimePolitician:'#467f7a',WartimeParty:'#5377b4',WartimeGovernment:'#b16b50',WartimeEvent:'#bc9a43'};
+const colors={WartimePolitician:'#467f7a',WartimeParty:'#5377b4',WartimeGovernment:'#b16b50',WartimeEvent:'#bc9a43',WartimePlace:'#725887',WartimePerson:'#845048',WartimeVessel:'#386798',WartimeDocument:'#9a7151',WartimeOrganization:'#45735e',WartimeTechnology:'#685bad',WartimeCrisis:'#964b60',WartimePolicy:'#887b34',WartimeProject:'#33747c'};
 class Boxes{
  constructor(){this.cells=new Map()}
  keys(b){const a=[];for(let x=Math.floor((b.x-3)/48);x<=Math.floor((b.x+b.w+3)/48);x++)for(let y=Math.floor((b.y-3)/48);y<=Math.floor((b.y+b.h+3)/48);y++)a.push(x+','+y);return a}
@@ -70,7 +70,7 @@ class GraphView{
   const n=this.hit(p),id=n?.id||null,edges=n?[]:this.findEdges(p),previous=this.hoverEdges||[];
   if(id!==this.hoverId||edges.length!==previous.length||edges.some((edge,i)=>edge!==previous[i])){this.hoverId=id;this.hoverEdges=edges;this.schedule()}
   this.canvas.style.cursor=n||edges.length?'pointer':'grab';
-  if(n)this.showTip(n.name+' · '+(n.country||n.kind.replace('Wartime',''))+' · Bậc '+n.degree,p);
+  if(n)this.showTip(n.name+' · '+(root.AtlasVietnamese?.country(n.country)||this.options.kinds?.[n.kind]||n.kind)+' · Bậc '+n.degree,p);
   else if(edges.length)this.showTip(edges.slice(0,3).map(edge=>this.edgeText(edge)).join('\n\n')+(edges.length>3?'\n… Còn '+(edges.length-3)+' quan hệ khác giữa hai nút.':''),p);
   else this.tip.hidden=true;
  }
@@ -82,7 +82,7 @@ class GraphView{
  }
  clearHover(){this.hoverId=null;this.hoverEdges=[];this.tip.hidden=true}
  findEdges(p){return GraphModel.edgesAtPoint(this.edges,p,n=>this.screen(n))}
- edgeText(e){const type=this.options.relations?.[e.relation]||e.relation;return type+' ('+e.relation+')\n'+e.source.name+(e.symmetric?' ↔ ':' → ')+e.target.name+'\n'+(e.start_year!=null?'Giai đoạn '+e.start_year+'–'+e.end_year+' · ':e.year?'Năm '+e.year+' · ':'')+(e.sign===1?'Dấu +1':e.sign===-1?'Dấu −1':'Bối cảnh')}
+ edgeText(e){const type=this.options.relations?.[e.relation]||e.relation;return type+'\n'+e.source.name+(e.symmetric?' ↔ ':' → ')+e.target.name+'\n'+(e.start_year!=null?'Giai đoạn '+e.start_year+'–'+e.end_year+' · ':e.year?'Năm '+e.year+' · ':'')+(e.sign===1?'Dấu +1':e.sign===-1?'Dấu −1':'Bối cảnh')}
  showTip(text,p){this.tip.textContent=text;this.tip.hidden=false;this.tip.style.left=Math.max(8,Math.min(this.width-this.tip.offsetWidth-8,p.x+14))+'px';this.tip.style.top=Math.max(48,Math.min(this.height-this.tip.offsetHeight-8,p.y+16))+'px'}
  pickEdge(p){const edge=this.findEdges(p)[0];if(edge)this.options.onEdge?.(edge)}
  schedule(){if(this.frame)return;this.frame=requestAnimationFrame(()=>{this.frame=null;this.paint()})}

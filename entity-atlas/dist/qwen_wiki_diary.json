@@ -1,0 +1,71 @@
+{
+  "text": "Nhật ký Anne Frank là một cuốn sách bao gồm các trích đoạn từ một cuốn nhật ký do cô bé Anne Frank viết trong khi đang lẩn trốn cùng gia đình trong thời kỳ Đức Quốc xã chiếm đóng Hà Lan.",
+  "url": "https://vi.wikipedia.org/wiki/Nh%E1%BA%ADt_k%C3%BD_Anne_Frank",
+  "result": {
+    "model": "qwen2.5:3b",
+    "response": "{\n  \"entities\": [\n    {\n      \"name\": \"Anne Frank\",\n      \"type\": \"Person\"\n    },\n    {\n      \"name\": \"Anne Frank\",\n      \"type\": \"Person\"\n    },\n    {\n      \"name\": \"Frank\",\n      \"type\": \"Person\"\n    },\n    {\n      \"name\": \"Frank\",\n      \"type\": \"Person\"\n    },\n    {\n      \"name\": \"Frank\",\n      \"type\": \"Person\"\n    },\n    {\n      \"name\": \"Frank\",\n      \"type\": \"Person\"\n    },\n    {\n      \"name\": \"Frank\",\n      \"type\": \"Person\"\n    },\n    {\n      \"name\": \"Frank\",\n      \"type\": \"Person\"\n    }\n  ],\n  \"validated_proposals\": [],\n  \"rejected\": [\n    {\n      \"proposal\": {\n        \"source\": \"Anne Frank\",\n        \"target\": \"Frank\",\n        \"type\": \"REPRESENTED\",\n        \"sign\": 1,\n        \"year\": null,\n        \"evidence\": \"cô bé Anne Frank\"\n      },\n      \"reason\": \"domain_range_mismatch\"\n    },\n    {\n      \"proposal\": {\n        \"source\": \"Anne Frank\",\n        \"target\": \"Frank\",\n        \"type\": \"REPRESENTED\",\n        \"sign\": 1,\n        \"year\": null,\n        \"evidence\": \"cô bé Anne Frank\"\n      },\n      \"reason\": \"domain_range_mismatch\"\n    }\n  ],\n  \"uncertain\": [],\n  \"review_required\": true,\n  \"note\": \"Validation checks structure and quoted spans. Human review must establish semantic correctness.\"\n}",
+    "raw": "{\"entities\":[{\"name\":\"Anne Frank\",\"type\":\"Person\"},{\"name\":\"Anne Frank\",\"type\":\"Person\"},{\"name\":\"Frank\",\"type\":\"Person\"},{\"name\":\"Frank\",\"type\":\"Person\"},{\"name\":\"Frank\",\"type\":\"Person\"},{\"name\":\"Frank\",\"type\":\"Person\"},{\"name\":\"Frank\",\"type\":\"Person\"},{\"name\":\"Frank\",\"type\":\"Person\"}],\"relations\":[{\"source\":\"Anne Frank\",\"target\":\"Frank\",\"type\":\"REPRESENTED\",\"sign\":1,\"year\":null,\"evidence\":\"cô bé Anne Frank\"},{\"source\":\"Anne Frank\",\"target\":\"Frank\",\"type\":\"REPRESENTED\",\"sign\":1,\"year\":null,\"evidence\":\"cô bé Anne Frank\"}],\"uncertain\":[]}",
+    "entities": [
+      {
+        "name": "Anne Frank",
+        "type": "Person"
+      },
+      {
+        "name": "Anne Frank",
+        "type": "Person"
+      },
+      {
+        "name": "Frank",
+        "type": "Person"
+      },
+      {
+        "name": "Frank",
+        "type": "Person"
+      },
+      {
+        "name": "Frank",
+        "type": "Person"
+      },
+      {
+        "name": "Frank",
+        "type": "Person"
+      },
+      {
+        "name": "Frank",
+        "type": "Person"
+      },
+      {
+        "name": "Frank",
+        "type": "Person"
+      }
+    ],
+    "validated_proposals": [],
+    "rejected": [
+      {
+        "proposal": {
+          "source": "Anne Frank",
+          "target": "Frank",
+          "type": "REPRESENTED",
+          "sign": 1,
+          "year": null,
+          "evidence": "cô bé Anne Frank"
+        },
+        "reason": "domain_range_mismatch"
+      },
+      {
+        "proposal": {
+          "source": "Anne Frank",
+          "target": "Frank",
+          "type": "REPRESENTED",
+          "sign": 1,
+          "year": null,
+          "evidence": "cô bé Anne Frank"
+        },
+        "reason": "domain_range_mismatch"
+      }
+    ],
+    "uncertain": [],
+    "review_required": true,
+    "note": "Validation checks structure and quoted spans. Human review must establish semantic correctness."
+  }
+}

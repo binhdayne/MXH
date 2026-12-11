@@ -7,9 +7,8 @@ class EdgeInspector{
   let storage=null;try{storage=localStorage}catch{}
   this.store=new ExploreModel.ReviewStore(storage);this.dialog=$('edge-inspector');
   this.dialog.querySelector('[data-close]').onclick=()=>this.dialog.close();
-  $('review-form').onsubmit=e=>{e.preventDefault();this.save()};
   $('review-export').onclick=()=>this.export();$('review-filter').onchange=()=>{this.page=0;this.renderQueue()};
-  $('review-search').oninput=()=>{this.page=0;this.renderQueue()};
+  $('review-search').oninput=()=>{this.searchNodeId=null;this.page=0;this.renderQueue()};
   $('review-prev').onclick=()=>{this.page--;this.renderQueue()};$('review-next').onclick=()=>{this.page++;this.renderQueue()};
   $('edge-variant').onchange=()=>this.show($('edge-variant').value);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-review-edge]');if(b){this.beforeOpen?.();this.open(b.dataset.reviewEdge)}});
@@ -23,27 +22,45 @@ class EdgeInspector{
  show(id){
   this.edge=this.edges.get(id);const e=this.edge;
   const variants=this.data.edges.filter(x=>x.source===e.source&&x.target===e.target||x.source===e.target&&x.target===e.source);
+  $('edge-variants').hidden=variants.length<2;
   $('edge-variant').innerHTML=variants.map(x=>'<option value="'+safe(x.id)+'">'+safe(this.relations[x.relation]||x.relation)+' · '+safe(this.period(x))+' · '+safe(this.nodes.get(x.source).name)+'</option>').join('');$('edge-variant').value=id;
   $('edge-inspector-title').textContent=this.relations[e.relation]||e.relation;
   $('edge-identity').textContent=this.names(e);
-  let source='Chưa có URL nguồn hợp lệ.';try{const u=new URL(e.wiki_url);if(u.protocol==='https:'&&['en.wikipedia.org','vi.wikipedia.org'].includes(u.hostname))source='<a href="'+safe(u.href)+'" target="_blank" rel="noreferrer">Mở trang Wikipedia ↗</a>'}catch{}
-  $('edge-provenance').innerHTML='<dl class="evidence-facts"><dt>Loại cạnh</dt><dd>'+safe(e.relation)+'</dd><dt>Thời gian</dt><dd>'+safe(this.period(e))+'</dd><dt>Dấu</dt><dd>'+safe(e.sign??'Bối cảnh')+'</dd><dt>Trích xuất</dt><dd>'+safe(e.method||'Chưa rõ')+'</dd><dt>Phần / vị trí</dt><dd>'+safe([e.section,e.locator].filter(Boolean).join(' · ')||'Chưa lưu')+'</dd><dt>Phiên bản</dt><dd>'+safe(e.wiki_revision||'Xem URL nguồn')+'</dd><dt>Kiểm chứng nguồn gốc</dt><dd>'+safe(e.human_review_pending?'Chờ sinh viên kiểm chứng độc lập':e.review_status||'Chưa ghi trạng thái kiểm chứng độc lập')+'</dd></dl>'+source;
-  $('edge-quote').textContent=e.evidence||'Chưa lưu đoạn trích cho cạnh này. Hãy mở nguồn, đối chiếu và ghi rõ phần thiếu khi duyệt.';
-  $('edge-id').textContent=e.id;
-  const saved=this.store.get(e);$('review-form').reset();
-  if(saved){$('reviewer-name').value=saved.reviewer;$('review-note').value=saved.note;$('review-suggestion').value=saved.suggestion;$('review-decision').value=saved.stale?'':saved.status;for(const k of ExploreModel.criteria)$('check-'+k).checked=!saved.stale&&saved.checks[k]}
-  $('review-message').textContent=this.store.error||(!this.store.storage?'Trình duyệt không cho lưu lâu dài. Hãy xuất JSON trước khi đóng trang.':saved?.stale?'Nội dung cạnh đã thay đổi. Bản duyệt cũ được giữ trong lịch sử; cần đối chiếu lại.':saved?'Đã lưu lúc '+new Date(saved.reviewed_at).toLocaleString('vi-VN'):'Chưa có bản duyệt trên trình duyệt này.');
+  let source='';
+  try{
+   const url=new URL(e.wiki_url);
+   if(url.protocol==='https:'&&['en.wikipedia.org','vi.wikipedia.org'].includes(url.hostname)){
+    source='<a href="'+safe(url.href)+'" target="_blank" rel="noreferrer">Xem nguồn Wikipedia ↗</a>';
+   }
+  }catch{}
+  if(e.method==='historical_catalog'&&e.reference_url){
+   try{
+    const url=new URL(e.reference_url);
+    if(url.protocol==='https:')source+=(source?' · ':'')+'<a href="'+safe(url.href)+'" target="_blank" rel="noreferrer">Đọc nguồn đối chiếu ↗</a>';
+   }catch{}
+  }
+  const sign=e.sign===1?'Dương (+1)':e.sign===-1?'Âm (−1)':'Bối cảnh';
+  $('edge-provenance').innerHTML='<dl class="evidence-facts"><dt>Thời gian</dt><dd>'+safe(this.period(e))+
+   '</dd><dt>Dấu quan hệ</dt><dd>'+sign+'</dd></dl>'+source;
+  const excerpt=AtlasVietnamese.evidenceExcerpt(e);
+  $('edge-excerpt-title').textContent=excerpt.localized?'Kết quả bầu cử':e.method==='historical_catalog'?'Tóm lược theo nguồn':'Trích dẫn nguyên văn';
+  $('edge-quote').textContent=excerpt.text;
+  $('edge-excerpt').hidden=!excerpt.text;
  }
- save(){try{
-  this.store.save(this.edge,{status:$('review-decision').value,reviewer:$('reviewer-name').value,note:$('review-note').value,suggestion:$('review-suggestion').value,checks:Object.fromEntries(ExploreModel.criteria.map(k=>[k,$('check-'+k).checked]))});
-  $('review-message').textContent=this.store.storage?'Đã lưu bản duyệt trên trình duyệt này.':'Đã lưu tạm trong phiên. Hãy xuất JSON trước khi đóng trang.';this.renderQueue();
- }catch(e){$('review-message').textContent='Chưa lưu: '+e.message}}
+ selectSearchResult(node){
+  $('review-search').value=node.name;this.searchNodeId=node.id;this.page=0;this.renderQueue();
+ }
  renderQueue(){
   const counts={approved:0,needs_revision:0,rejected:0,stale:0,pending:0};
   const rows=this.data.edges.map(edge=>{const review=this.store.get(edge),status=review?.stale?'stale':review?.status||'pending';counts[status]++;return {edge,review,status}});
   $('review-summary').textContent='Đã đối chiếu '+counts.approved+' · Cần sửa '+counts.needs_revision+' · Không chấp nhận '+counts.rejected+' · Cần duyệt lại '+counts.stale+' · Chưa duyệt '+counts.pending;
-  const term=$('review-search').value.trim().toLowerCase(),filter=$('review-filter').value;
-  const filtered=rows.filter(r=>(!filter||r.status===filter)&&(!term||(this.names(r.edge)+' '+r.edge.relation+' '+(this.relations[r.edge.relation]||'')).toLowerCase().includes(term)));
+  const normalize=root.NameSearch?.normalize||((value)=>value.trim().toLowerCase());
+  const term=normalize($('review-search').value),filter=$('review-filter').value;
+  const filtered=rows.filter(r=>{
+   if(filter&&r.status!==filter)return false;
+   if(this.searchNodeId)return r.edge.source===this.searchNodeId||r.edge.target===this.searchNodeId;
+   return !term||normalize(this.names(r.edge)+' '+r.edge.relation+' '+(this.relations[r.edge.relation]||'')).includes(term);
+  });
   const pages=Math.max(1,Math.ceil(filtered.length/20));this.page=Math.max(0,Math.min(this.page,pages-1));
   $('review-queue').innerHTML=filtered.slice(this.page*20,this.page*20+20).map(({edge,review,status})=>'<button type="button" class="review-row" data-review-edge="'+safe(edge.id)+'"><strong>'+safe(this.names(edge))+'</strong><span>'+safe(this.relations[edge.relation]||edge.relation)+' · '+safe(this.period(edge))+'</span><small>'+safe(status==='stale'?'Nội dung đổi · cần duyệt lại':ExploreModel.statuses[status]||'Chưa duyệt')+(review?' · '+safe(review.reviewer):'')+'</small></button>').join('')||'<p>Không có cạnh phù hợp.</p>';
   $('review-page').textContent='Trang '+(this.page+1)+' / '+pages+' · '+filtered.length+' cạnh';$('review-prev').disabled=this.page===0;$('review-next').disabled=this.page===pages-1;

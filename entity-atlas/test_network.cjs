@@ -9,8 +9,8 @@ const cache=require('./dist/layout.json');
 
 test('overview preserves every node and edge without filters',()=>{
  const result=model.filterGraph(data);
- assert.equal(result.nodes.length,2750);
- assert.equal(result.edges.length,6643);
+ assert.equal(result.nodes.length,data.stats.nodes);
+ assert.equal(result.edges.length,data.stats.edges);
  assert.deepEqual(result.nodes,data.nodes);
  assert.deepEqual(result.edges,data.edges);
 });

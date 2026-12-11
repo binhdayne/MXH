@@ -7,7 +7,7 @@ $pythonExecutable = (Get-Command $Python -ErrorAction Stop).Source
 $modelFile = Join-Path $RuntimeDirectory 'qwen2.5-3b-instruct-q4_k_m.gguf'
 $modelServer = Join-Path $RuntimeDirectory 'bin/llama-server.exe'
 New-Item -ItemType Directory -Path "$PSScriptRoot/.logs" -Force | Out-Null
-if ((Test-Path -LiteralPath $modelFile) -and (Test-Path -LiteralPath $modelServer)) {
+if ($env:ATLAS_LLM_BACKEND -ne 'api' -and (Test-Path -LiteralPath $modelFile) -and (Test-Path -LiteralPath $modelServer)) {
     $env:ATLAS_LLM_BACKEND = 'llama'
     $modelHealth = $false
     try { $null = Invoke-WebRequest 'http://127.0.0.1:18080/health' -UseBasicParsing; $modelHealth = $true } catch {}

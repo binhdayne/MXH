@@ -5,6 +5,30 @@
 .map-marker{position:absolute;transform:translate(-50%,-50%);border-radius:100px;text-align:center;min-width:25px;height:25px;padding:0 5px;border:2px solid white;background:#913f31;color:white;font-weight:700;font-size:12px;box-shadow:0 1px 4px #102e2670;white-space:nowrap}
 .map-marker[aria-pressed=true]{outline:3px solid #a45b21;z-index:1}
 .map-marker.country-marker{background:#245f55}
+.map-marker.battle-marker{border-radius:5px;background:#664397}
+.map-marker.map-event-number{width:25px;min-width:0;padding:0}
+.map-marker.map-cluster-marker{min-width:30px;height:30px;background:#075e77}
+.map-cluster-marker.map-cluster-active{outline:3px solid #a45b21;z-index:1}
+.map-cluster-menu{
+ position:absolute;right:8px;bottom:8px;z-index:4;
+ width:min(285px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;
+ padding:10px;background:#fff;border:1px solid #c7d9d5;border-radius:8px;box-shadow:0 5px 16px #17283e35;
+}
+.map-cluster-menu h3{margin:0 45px 6px 0;font-size:14px}
+.map-cluster-close{position:absolute;right:8px;top:7px;font-size:12px}
+.map-cluster-option{display:block;width:100%;padding:6px;text-align:left;border-top:1px solid #dce5ee}
+.cluster-key{color:#075e77;font-weight:700}
+.battle-key{color:#664397;font-weight:700}
+.event-key{color:#913f31;font-weight:700}
+.battle-diagram{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.battle-center{grid-column:1/-1;justify-self:center;padding:8px 14px;border-radius:7px;background:#ede5f6;color:#422767;font-weight:700;text-align:center}
+.battle-side{position:relative;min-width:0;padding:12px;border:1px solid #d8cfe5;border-radius:8px;background:#faf8fc}
+.battle-side::before{content:"";position:absolute;left:50%;height:14px;top:-15px;border-left:1px solid #9e8ab6}
+.battle-side h4{margin:0 0 8px}
+.battle-side small{display:block;margin:8px 0 5px}
+.battle-chips{display:flex;flex-wrap:wrap;gap:5px}
+.battle-chip{display:inline-block;padding:4px 6px;border-radius:5px;background:#eeeaf4;color:#35254a;font-size:.85rem;overflow-wrap:anywhere;max-width:100%}
+.battle-chip-link{text-decoration:underline}
 .historical-map-notes{margin-bottom:0;font-size:.85rem}
 .map-content{display:grid;grid-template-columns:minmax(210px,.75fr) minmax(0,1.6fr);gap:18px}
 .map-event-option,.map-entity-option{display:block;width:100%;padding:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
