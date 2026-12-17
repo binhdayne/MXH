@@ -197,3 +197,14 @@ test('Vietnamese roster questions return all recorded Republican-NPL nominations
   assert.ok(reply.context.every(e=>e.relation==='NOMINATES_CANDIDATE'&&e.url));
  }
 });
+
+test('Vietnamese profiles skip English leads and family questions do not open the subject profile',()=>{
+ const engine=new GraphQA(require('./dist/vi-labels.js').localizeGraph(data));
+ const profile=engine.answer('Adolf Hitler là ai?',hitler);
+ assert.equal(profile.kind,'profile');
+ assert.doesNotMatch(profile.text,/Austrian-born|was an/);
+ assert.ok(profile.context.length);
+ const family=engine.answer('bố của Adolf Hitler là ai',hitler);
+ assert.equal(family.kind,'unsupported');
+ assert.equal(family.context.length,0);
+});

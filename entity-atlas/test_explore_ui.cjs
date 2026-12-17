@@ -34,7 +34,10 @@ test('overview year frame respects kind and relation filters',()=>{
 });
 test('page assets and inspector fields are wired in the served HTML',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'duplicate element IDs');
- for(const id of ['edge-inspector','edge-variant','edge-variants','edge-provenance','edge-excerpt','edge-quote','review-export','review-queue','review-filter'])assert.ok(ids.includes(id),id);
+ const pages=[...html.matchAll(/<button[^>]* data-page="([^"]+)"/g)].map(match=>match[1]);
+ assert.deepEqual(pages,['history','explore','qa','historical-map']);
+ for(const id of ['analysis','quality','review-queue'])assert.ok(!ids.includes(id),id);
+ for(const id of ['edge-inspector','edge-variant','edge-variants','edge-provenance','edge-excerpt','edge-quote'])assert.ok(ids.includes(id),id);
  assert.ok(!ids.includes('edge-id'),'inspector omits internal record IDs');
  assert.ok(!ids.includes('review-form'),'inspector no longer has a review form');
  const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
@@ -44,15 +47,10 @@ test('page assets and inspector fields are wired in the served HTML',()=>{
  assert.ok(scripts.indexOf('evidence.js')<scripts.indexOf('app.js'));
 });
 
-test('inspector opens evidence and preserves a previously saved local review',()=>{
- const {context,get}=setup(),values=new Map();
- context.localStorage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};
+test('inspector opens evidence without the review page',()=>{
+ const {context,get}=setup();
  const dialog=get('edge-inspector');dialog.querySelector=()=>({});dialog.showModal=()=>{dialog.open=true};
  const edge=data.edges.find(e=>e.relation==='LED_GOVERNMENT');
- new model.ReviewStore(context.localStorage).save(edge,{
-  status:'approved',reviewer:'QA',note:'Đã đối chiếu.',suggestion:'',
-  checks:Object.fromEntries(model.criteria.map(key=>[key,true]))
- });
  vm.runInContext(fs.readFileSync(__dirname+'/dist/evidence.js','utf8'),context);
  const inspector=new context.EdgeInspector(data,{LED_GOVERNMENT:'lãnh đạo chính phủ'});
  inspector.open(edge.id);
@@ -71,7 +69,5 @@ test('inspector opens evidence and preserves a previously saved local review',()
  inspector.open(noExcerpt.id);
  assert.equal(get('edge-excerpt').hidden,true);
  assert.equal(get('edge-quote').textContent,'');
- assert.equal(inspector.store.get(edge).reviewer,'QA');
- assert.match(get('review-summary').textContent,/Đã đối chiếu 1/);
  assert.ok(edge.human_review_pending,'original graph must retain pending status');
 });

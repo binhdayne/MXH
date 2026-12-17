@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entity Atlas · Tìm hiểu Thế chiến II</title><link rel="stylesheet" href="style.css?v=tabler4"><link rel="stylesheet" href="historical-map.css?v=mapnumbers1"><link rel="stylesheet" href="name-search.css?v=name1"><link rel="stylesheet" href="atlas-theme.css?v=searchrow1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entity Atlas · Tìm hiểu Thế chiến II</title><link rel="stylesheet" href="style.css?v=tabler4"><link rel="stylesheet" href="historical-map.css?v=mapEventsOnly1"><link rel="stylesheet" href="name-search.css?v=name1"><link rel="stylesheet" href="atlas-theme.css?v=compose1"></head>
 <body>
 <aside class="atlas-sidebar">
 <div class="atlas-brand"><span class="avatar atlas-logo" aria-hidden="true">A</span><div><strong>Entity Atlas</strong><small>Thế chiến II · 1939–1945</small></div></div>
-<nav class="nav nav-pills flex-column atlas-nav" aria-label="Điều hướng chính"><button type="button" class="nav-link active" data-page="history" aria-current="page"><span class="nav-symbol" aria-hidden="true">▣</span><span>Tìm hiểu Thế chiến II</span></button><button type="button" class="nav-link" data-page="explore"><span class="nav-symbol" aria-hidden="true">◇</span><span>Toàn cảnh mạng</span></button><button type="button" class="nav-link" data-page="qa"><span class="nav-symbol" aria-hidden="true">↔</span><span>Hỏi đáp</span></button><button type="button" class="nav-link" data-page="historical-map"><span class="nav-symbol" aria-hidden="true">◎</span><span>Bản đồ lịch sử</span></button><button type="button" class="nav-link" data-page="analysis"><span class="nav-symbol" aria-hidden="true">▤</span><span>Phân tích mạng</span></button><button type="button" class="nav-link" data-page="quality"><span class="nav-symbol" aria-hidden="true">☷</span><span>Dữ liệu & đánh giá</span></button></nav>
-<div class="atlas-team"><strong>Nhóm 3</strong><small>Dương Thanh Bình · 23020516</small><small>Nguyễn Hải Dương · 23020523</small></div>
+<nav class="nav nav-pills flex-column atlas-nav" aria-label="Điều hướng chính"><button type="button" class="nav-link active" data-page="history" aria-current="page"><span>Tìm hiểu Thế chiến II</span></button><button type="button" class="nav-link" data-page="explore"><span>Toàn cảnh mạng</span></button><button type="button" class="nav-link" data-page="qa"><span>Hỏi đáp</span></button><button type="button" class="nav-link" data-page="historical-map"><span>Bản đồ lịch sử</span></button></nav>
+<div class="atlas-team"><small>Dương Thanh Bình · 23020516</small><small>Nguyễn Hải Dương · 23020523</small></div>
 </aside>
 <main class="atlas-content"><div id="loadstatus" class="visually-hidden" role="status">Đang đọc dữ liệu…</div>
 <section id="history" class="page">
@@ -18,12 +18,6 @@
 <section id="history-search-output" class="history-search-output" aria-label="Kết quả trong đồ thị" hidden>
  <div class="history-results-head"><p id="history-status" role="status"></p></div>
  <div id="history-results"></div>
-</section>
-<section class="card atlas-story" id="diary-story" aria-labelledby="diary-title" hidden>
- <h2 id="diary-title">Cuốn nhật ký liên quan gì đến Amsterdam?</h2>
- <div class="story-chain" id="diary-chain" aria-label="Các mối liên hệ đã khám phá"></div>
- <div aria-live="polite" aria-atomic="true"><small id="diary-progress"></small><p id="diary-caption"></p></div>
- <div class="story-actions"><button type="button" class="btn btn-primary" id="diary-next"></button><button type="button" class="btn btn-outline-secondary" id="diary-back">Bước trước</button><button type="button" class="review-link" id="diary-proof">Xem bằng chứng</button></div>
 </section>
 <div id="history-topics" class="history-topics" aria-label="Chủ đề Thế chiến II"></div>
 </section>
@@ -75,25 +69,15 @@
   <div id="qa-thread" class="qa-thread" role="log" aria-label="Câu hỏi và câu trả lời" tabindex="0">
    <div id="qa-intro">
     <h2>Bạn muốn tìm mối liên hệ nào?</h2>
-    <p>Hỏi về quan hệ, dòng thời gian, PageRank hoặc cộng đồng.</p>
-    <div class="qa-examples">
-     <button type="button" data-question="Adolf Hitler là ai?">Adolf Hitler là ai?</button>
-     <button type="button" data-question="Hitler và Stalin có mối liên hệ gì?">Hitler và Stalin</button>
-     <button type="button" data-question="Hitler tuyên chiến với ai năm 1941?">Tuyên chiến năm 1941</button>
-     <button type="button" data-question="PageRank của Hitler là bao nhiêu?">PageRank của Hitler</button>
-     <button type="button" data-question="Hitler thuộc cộng đồng nào?">Cộng đồng của Hitler</button>
-    </div>
    </div>
   </div>
   <form id="qa-form" class="qa-composer">
    <div class="name-field">
     <label class="visually-hidden" for="question">Câu hỏi</label>
-    <textarea class="form-control" id="question" rows="2" placeholder="Nhập câu hỏi về đồ thị…"></textarea>
+    <textarea class="form-control" id="question" rows="1" placeholder="Nhập câu hỏi về đồ thị…"></textarea>
     <div id="question-results"></div>
    </div>
-   <div class="qa-composer-actions">
-    <button type="submit" class="btn btn-primary primary" id="ask" disabled>Gửi câu hỏi</button>
-   </div>
+   <button type="submit" class="btn btn-primary primary" id="ask" disabled>Gửi câu hỏi</button>
   </form>
  </section>
  <aside id="qa-panel" class="card qa-panel" aria-labelledby="qa-panel-title" tabindex="-1" hidden>
@@ -125,25 +109,8 @@
 <p class="historical-map-notes">Nền địa lý là đường bờ biển. Tên chính thể theo bối cảnh ghi trên thẻ sự kiện. Dấu nhóm node đặt tại địa điểm tham chiếu của mỗi nước, theo dữ liệu toàn kỳ.</p>
 <p class="historical-map-notes"><span class="map-key battle-key">■ Trận đánh</span> · <span class="map-key event-key">● Sự kiện khác</span><span id="map-cluster-key" hidden> · <span class="map-key cluster-key">● Cụm nhóm quốc gia</span></span><span id="map-position-key"> · Chấm nhỏ ở đầu đường nối là vị trí sự kiện.</span></p><p class="historical-map-notes"><a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/" target="_blank" rel="noreferrer">Nguồn nền địa lý Natural Earth</a></p>
 </section>
-<div class="map-content"><section class="card"><h2>Dòng sự kiện</h2><div id="map-event-list"></div></section><section class="card" id="map-event-detail" aria-live="polite"></section></div>
-<section class="card"><h2>Thực thể theo quốc gia / nhóm lịch sử</h2>
-<div class="map-node-controls"><label>Tìm tên<span class="name-field"><input class="form-control" id="map-node-query" type="search" placeholder="Nhập tên thực thể…"><span id="map-node-query-results"></span></span></label><label>Loại thực thể<select class="form-select" id="map-kind"><option value="">Tất cả</option><option value="WartimePolitician">Chính khách / ứng viên</option><option value="WartimeParty">Đảng phái</option><option value="WartimeGovernment">Chính phủ</option></select></label></div>
-<div id="map-nodes" class="map-node-list"></div>
-<div class="map-pagination"><button type="button" id="map-node-prev" class="btn btn-outline-secondary secondary" disabled>Trang trước</button><span id="map-node-page" role="status"></span><button type="button" id="map-node-next" class="btn btn-outline-secondary secondary" disabled>Trang sau</button></div></section>
+<div class="map-content"><section class="card map-timeline"><h2>Dòng sự kiện</h2><div id="map-event-list"></div></section><section class="card" id="map-event-detail" aria-live="polite"></section></div>
 </section>
-<section id="analysis" class="page" hidden><div class="eyebrow">PHÂN TÍCH MẠNG XÃ HỘI</div><h1>Cấu trúc toàn mạng</h1><p class="lead">Khoảng cách ngắn nhất, PageRank và cộng đồng được tính từ bản dữ liệu Atlas. Vị trí trong corpus không đồng nghĩa mức ảnh hưởng lịch sử.</p><div id="globalmetrics" class="metrics"></div><section class="card"><h2>Kiểm tra giả thuyết thế giới nhỏ</h2><div id="smallworld"></div></section><div class="bottomgrid"><section class="card"><h2>Xếp hạng PageRank</h2><label>Phép chiếu <select class="form-select" id="rankmode"><option value="pagerank">Toàn bộ quan hệ</option><option value="positive_pagerank">Chỉ cạnh dương</option></select></label><div id="ranking"></div></section><section class="card"><h2>Cộng đồng & hạt nhân</h2><div id="communities" class="scroll communities"></div></section></div></section>
-<section id="quality" class="page" hidden>
-<div class="atlas-intro"><div><h1>Dữ liệu &amp; đánh giá</h1><p>Đối chiếu cạnh Wikipedia và theo dõi kết quả thử mô hình trích xuất.</p></div><button id="export" class="btn btn-outline-secondary secondary">Tải hồ sơ đang chọn dạng JSON</button></div>
-<div id="evaluation-metrics" class="metrics atlas-evaluation-metrics" aria-live="polite"></div>
-<div class="bottomgrid">
-<section class="card"><h2>Đối chiếu cạnh từ bảng Wikipedia</h2><div class="table-responsive"><table class="table table-vcenter atlas-audit-table"><thead><tr><th scope="col">Loại quan hệ</th><th scope="col">Khớp nguồn</th><th scope="col">Cận dưới 95%</th></tr></thead><tbody id="audit-rows"></tbody></table></div><p id="audit-note">Đang tải kết quả đối chiếu.</p></section>
-<section class="card"><h2>Thử nghiệm Qwen2.5-3B-Instruct</h2><p>3,09 tỷ tham số · bản lượng tử hóa Q4_K_M.</p><div id="modelrun"></div><a href="https://huggingface.co/Qwen/Qwen2.5-3B-Instruct" target="_blank" rel="noreferrer">Model card Qwen</a></section>
-</div>
-<div class="bottomgrid"><section class="card"><h2>Tập văn bản Wikipedia</h2><p>24 đoạn từ 4 bài. Tập phát triển gồm 12 đoạn về Hitler và Churchill. Tập giữ riêng gồm 12 đoạn về Stalin và Roosevelt.</p><p>Hai người cần gán nhãn độc lập trên tập giữ riêng để đo độ chính xác, độ bao phủ và F1 theo từng loại.</p></section><section class="card"><h2>Phương pháp tạo cạnh</h2><div id="methods"></div></section></div>
-<div class="bottomgrid"><section class="card"><h2>Mẫu đánh giá toàn đồ thị</h2><p>297 cạnh thuộc 37 loại quan hệ đã được chọn để hai thành viên kiểm tra độc lập.</p><p>Precision toàn mạng đang chờ kết quả gán nhãn.</p><a href="graph_sample.csv" download>Tải mẫu kiểm tra (CSV)</a></section>
-<section class="card"><h2>Qwen đọc Nhật ký Anne Frank</h2><p>Mô hình trả về 8 bản ghi thực thể và đề xuất 2 cạnh. Cả hai cạnh bị loại vì kiểu thực thể ở hai đầu chưa phù hợp.</p><details><summary>Xem câu Wikipedia đã dùng</summary><blockquote>Nhật ký Anne Frank là một cuốn sách bao gồm các trích đoạn từ một cuốn nhật ký do cô bé Anne Frank viết trong khi đang lẩn trốn cùng gia đình trong thời kỳ Đức Quốc xã chiếm đóng Hà Lan.</blockquote></details><a href="qwen_wiki_diary.json" download>Tải kết quả mô hình (JSON)</a></section></div>
-<section class="card" aria-labelledby="review-title"><span class="eyebrow">KIỂM CHỨNG DỮ LIỆU</span><h2 id="review-title">Kính lúp bằng chứng</h2><p>Chọn cạnh để đọc đoạn trích và mở nguồn Wikipedia. Có thể xuất JSON cho các bản duyệt đã lưu trước đây trên trình duyệt này.</p><p id="review-summary" role="status"></p><div class="review-controls"><label>Tìm cạnh<span class="name-field"><input class="form-control" id="review-search" type="search" placeholder="Tên thực thể hoặc loại quan hệ…"><span id="review-search-results"></span></span></label><label>Trạng thái duyệt<select class="form-select" id="review-filter"><option value="">Tất cả</option><option value="pending">Chưa duyệt</option><option value="approved">Đã đối chiếu</option><option value="needs_revision">Cần sửa</option><option value="rejected">Không chấp nhận</option><option value="stale">Nội dung đổi, cần duyệt lại</option></select></label><button type="button" id="review-export" class="btn btn-outline-secondary secondary">Xuất bản duyệt JSON</button></div><div id="review-queue"></div><div class="review-pages"><button type="button" id="review-prev" class="btn btn-outline-secondary secondary">Trang trước</button><span id="review-page"></span><button type="button" id="review-next" class="btn btn-outline-secondary secondary">Trang sau</button></div><small>Số đã duyệt không phải độ chính xác của toàn mạng; cần tập gold và quy trình đánh giá riêng.</small></section>
-<section class="card"><h2>Làm giàu từ văn bản</h2><p>Chức năng mô hình chạy trên bản cục bộ. Dán một đoạn Wikipedia và URL nguồn. Qwen 3B đề xuất thực thể và quan hệ để kiểm tra trước khi nhập vào đồ thị.</p><label for="sourceurl">URL nguồn</label><input class="form-control" id="sourceurl" type="url" placeholder="https://en.wikipedia.org/wiki/…"><label for="enrichtext">Đoạn văn</label><textarea class="form-control" id="enrichtext" rows="5"></textarea><button id="enrich" class="btn btn-primary primary">Trích xuất với Qwen 3B</button><pre id="enrichout"></pre></section>
-</section><footer>Atlas · Đồ thị tri thức Thế chiến II <a href="https://github.com/binhdayne/MXH" target="_blank" rel="noreferrer">Mã nguồn đồ án</a><a href="https://github.com/tabler/tabler" target="_blank" rel="noreferrer">Tabler</a></footer></main>
+<footer>Atlas · Đồ thị tri thức Thế chiến II <a href="https://github.com/binhdayne/MXH" target="_blank" rel="noreferrer">Mã nguồn đồ án</a><a href="https://github.com/tabler/tabler" target="_blank" rel="noreferrer">Tabler</a></footer></main>
 <dialog id="edge-inspector" aria-labelledby="edge-inspector-title"><div class="inspector-head"><div><span class="eyebrow">KÍNH LÚP BẰNG CHỨNG</span><h2 id="edge-inspector-title">Quan hệ</h2></div><button type="button" data-close aria-label="Đóng bằng chứng">Đóng ×</button></div><p id="edge-identity"></p><div id="edge-variants" hidden><label for="edge-variant">Mối quan hệ khác giữa hai thực thể</label><select class="form-select" id="edge-variant"></select></div><div id="edge-provenance"></div><section id="edge-excerpt" hidden><h3 id="edge-excerpt-title">Trích dẫn nguyên văn</h3><blockquote id="edge-quote"></blockquote></section></dialog>
-<script src="vendor/d3.v7.9.0.min.js"></script><script src="graph-model.js?v=explore1"></script><script src="graph-view.js?v=wikicrawl1"></script><script src="explore-model.js?v=explore1"></script><script src="evidence.js?v=wikicrawl1"></script><script src="time-machine.js?v=explore1"></script><script src="network.js?v=wikicrawl1"></script><script src="qa.js?v=roster1"></script><script src="historical-map.js?v=wikicrawl1"></script><script src="name-search.js?v=vi1"></script><script src="vi-labels.js?v=wikicrawl1"></script><script src="history-library.js?v=diary1"></script><script src="app.js?v=diary1"></script></body></html>
+<script src="vendor/d3.v7.9.0.min.js"></script><script src="graph-model.js?v=explore1"></script><script src="graph-view.js?v=wikicrawl1"></script><script src="explore-model.js?v=explore1"></script><script src="evidence.js?v=publicnav1"></script><script src="time-machine.js?v=publicnav1"></script><script src="network.js?v=wikicrawl1"></script><script src="qa.js?v=vi-family1"></script><script src="historical-map.js?v=mapEventsOnly1"></script><script src="name-search.js?v=vi1"></script><script src="vi-labels.js?v=wikicrawl1"></script><script src="history-library.js?v=topics2"></script><script src="app.js?v=qaIntro2"></script></body></html>

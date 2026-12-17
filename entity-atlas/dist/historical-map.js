@@ -114,7 +114,6 @@ class HistoricalMap{
    this.eventEdges.get(edge.source)?.push(edge);
    if(edge.target!==edge.source)this.eventEdges.get(edge.target)?.push(edge);
   }
-  this.page=0;
  }
  async open(){
   try{
@@ -142,12 +141,9 @@ class HistoricalMap{
   if(select.options.length===1){
    for(const code of Object.keys(countries).sort((a,b)=>label(a).localeCompare(label(b),'vi')))select.add(new Option(label(code),code));
   }
-  for(const id of ['map-country','map-scope','map-layer','map-year','map-year-mode','map-region','map-kind','map-event-kind']){
-   $(id).onchange=()=>{this.page=0;if(id==='map-year'||id==='map-year-mode')this.options.setYear($('map-year').value,$('map-year-mode').value);this.render()};
+  for(const id of ['map-country','map-scope','map-layer','map-year','map-year-mode','map-region','map-event-kind']){
+   $(id).onchange=()=>{if(id==='map-year'||id==='map-year-mode')this.options.setYear($('map-year').value,$('map-year-mode').value);this.render()};
   }
-  $('map-node-query').oninput=()=>{this.searchNodeId=null;this.page=0;this.renderNodes()};
-  $('map-node-prev').onclick=()=>{this.page--;this.renderNodes()};
-  $('map-node-next').onclick=()=>{this.page++;this.renderNodes()};
   this.mapResize=new ResizeObserver(([entry])=>{
    const width=Math.round(entry.contentRect.width);
    if(!width||width===this.mapWidth||!this.mapFrame)return;
@@ -166,7 +162,6 @@ class HistoricalMap{
   $('map-status').textContent=events.length+' / '+total+' sự kiện'+(year?(history?' đến năm ':' trong năm ')+year:' trong giai đoạn 1939–1945');
   this.renderMap(events,country);
   this.renderEvents(events);
-  this.renderNodes();
  }
  renderMap(events,country){
   this.mapFrame={events,country};
@@ -190,7 +185,7 @@ class HistoricalMap{
    for(const [code,[name,lat,lon]] of Object.entries(countries)){
     if(lat==null||!counts.has(code))continue;
     markers.push({name,lat,lon,active:country===code,cls:'country-marker',text:String(counts.get(code)),action:()=>{
-     $('map-country').value=country===code?'':code;this.page=0;this.render();
+     $('map-country').value=country===code?'':code;this.render();
     }});
    }
   }else{
@@ -271,6 +266,7 @@ class HistoricalMap{
  renderEvents(events){
   const list=$('map-event-list'),detail=$('map-event-detail');
   const focused=document.activeElement?.dataset.mapEvent;
+  const previousScroll=list.scrollTop;
   list.replaceChildren();detail.replaceChildren();
   if(!events.length){list.append(el('p','Không có sự kiện phù hợp với bộ lọc.'));return}
   for(const [i,event] of events.entries()){
@@ -279,6 +275,14 @@ class HistoricalMap{
    b.setAttribute('aria-pressed',String(this.selected===event.id));
    b.append(el('small',(i+1)+' · '+formatPeriod(event)),el('strong',event.title));list.append(b);
    if(focused===event.id)b.focus({preventScroll:true});
+  }
+  list.scrollTop=previousScroll;
+  const active=list.querySelector('[aria-pressed="true"]');
+  if(active){
+   const bounds=list.getBoundingClientRect();
+   const row=active.getBoundingClientRect();
+   if(row.top<bounds.top)list.scrollTop+=row.top-bounds.top;
+   else if(row.bottom>bounds.bottom)list.scrollTop+=row.bottom-bounds.bottom;
   }
   const event=events.find(e=>e.id===this.selected);
   detail.append(el('h2',event.title),el('p',formatPeriod(event)+' · '+event.place,'map-detail-meta'),el('p',event.summary));
@@ -324,33 +328,6 @@ class HistoricalMap{
   });
   diagram.append(center,...sides);detail.append(diagram);
   detail.append(el('p','Sơ đồ dựa trên nguồn sự kiện. Tên có gạch chân mở hồ sơ đã có trong Atlas.','map-detail-meta'));
- }
- matchesNodeFilters(node){
-  const country=$('map-country').value,kind=$('map-kind').value;
-  return node.kind!=='WartimeEvent'&&(!country||countryOf(node)===country)&&(!kind||node.kind===kind);
- }
- selectSearchResult(node){
-  $('map-node-query').value=node.name;this.searchNodeId=node.id;this.page=0;this.renderNodes();
- }
- renderNodes(){
-  const target=$('map-nodes'),country=$('map-country').value,query=NameSearch.normalize($('map-node-query').value);
-  target.replaceChildren();
-  if(!country&&!query){
-   target.append(el('p','Chọn một quốc gia hoặc nhóm lịch sử để xem danh sách node.'));
-   $('map-node-page').textContent='';$('map-node-prev').disabled=$('map-node-next').disabled=true;return;
-  }
-  const matches=[...this.nodes.values()].filter(node=>this.matchesNodeFilters(node)&&
-   (this.searchNodeId?node.id===this.searchNodeId:[node.name,node.originalName].some(name=>NameSearch.normalize(name).includes(query))));
-  matches.sort((a,b)=>b.pagerank-a.pagerank||a.name.localeCompare(b.name));
-  const size=12,pages=Math.max(1,Math.ceil(matches.length/size));
-  this.page=Math.max(0,Math.min(this.page,pages-1));
-  for(const node of matches.slice(this.page*size,(this.page+1)*size)){
-   const b=button(null,()=>this.options.openProfile(node.id),'map-entity-option');
-   b.append(el('strong',node.name),el('small',this.options.kinds[node.kind]||node.kind));target.append(b);
-  }
-  if(!matches.length)target.append(el('p','Không có node phù hợp trong dữ liệu hiện tại.'));
-  $('map-node-page').textContent=matches.length+' node · Trang '+(this.page+1)+' / '+pages;
-  $('map-node-prev').disabled=this.page===0;$('map-node-next').disabled=this.page===pages-1;
  }
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={filterEvents,countryOf,countries,groupMapMarkers,placeEventMarkers};

@@ -30,7 +30,7 @@ largest=graph.subgraph(components[0]).copy()
 signature=hashlib.sha256(json.dumps({'nodes':sorted(largest),'edges':sorted(tuple(sorted(e)) for e in largest.edges())},sort_keys=True).encode()).hexdigest()
 cache_path=root/'analysis_lcc_cache.json'
 cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
-cache_valid=cache.get('metric_version')==2 and cache.get('lcc_signature')==signature and cache.get('networkx')==nx.__version__ and '--recompute' not in sys.argv
+cache_valid=cache.get('metric_version')==3 and cache.get('lcc_signature')==signature and cache.get('networkx')==nx.__version__ and '--recompute' not in sys.argv
 def distances(g):
  total=pairs=0; diameter=0
  for a,dist in nx.all_pairs_shortest_path_length(g):
@@ -56,7 +56,7 @@ for n in data["nodes"]:
  n.update(degree=graph.degree(n["id"]),pagerank=pagerank[n["id"]],positive_pagerank=positive_rank[n["id"]],community=membership[n["id"]],core=core[n["id"]])
 clustering=nx.average_clustering(largest)
 baselines=cache['baselines'] if cache_valid else []
-for seed in (() if cache_valid else (41,42,43)):
+for seed in (() if cache_valid else range(41,61)):
  reference=nx.gnm_random_graph(len(largest),largest.number_of_edges(),seed=seed)
  ref=reference.subgraph(max(nx.connected_components(reference),key=len)).copy()
  ref_length,_,_=distances(ref)
@@ -65,25 +65,36 @@ for seed in (() if cache_valid else (41,42,43)):
 cr=statistics.mean(x["clustering"] for x in baselines);lr=statistics.mean(x["path_length"] for x in baselines)
 sigma=(clustering/cr)/(length/lr) if cr and length else None
 degree_baselines=cache['degree_baselines'] if cache_valid else []
-for seed in (() if cache_valid else (1941,1942,1943)):
+for seed in (() if cache_valid else range(1941,1961)):
  reference=largest.copy()
  swaps=nx.connected_double_edge_swap(reference,nswap=5*reference.number_of_edges(),seed=seed)
+ if dict(reference.degree()) != dict(largest.degree()) or not nx.is_connected(reference):
+  raise RuntimeError(f'Invalid degree-preserving reference for seed {seed}')
  ref_length,_,_=distances(reference)
  degree_baselines.append({'seed':seed,'nodes':len(reference),'successful_swaps':swaps,
   'clustering':nx.average_clustering(reference),'path_length':ref_length})
  print('Degree-preserving baseline',seed,flush=True)
 cd=statistics.mean(x['clustering'] for x in degree_baselines)
 ld=statistics.mean(x['path_length'] for x in degree_baselines)
+degree_sensitivity={
+ "samples":len(degree_baselines),
+ "clustering_min":min(x["clustering"] for x in degree_baselines),
+ "clustering_max":max(x["clustering"] for x in degree_baselines),
+ "path_length_min":min(x["path_length"] for x in degree_baselines),
+ "path_length_max":max(x["path_length"] for x in degree_baselines),
+ "clustering_at_least_observed":sum(x["clustering"]>=clustering for x in degree_baselines),
+ "path_at_most_observed":sum(x["path_length"]<=length for x in degree_baselines),
+}
 stats={"nodes":len(graph),"edges":len(data["edges"]),"simple_edges":graph.number_of_edges(),"components":len(components),
  "largest_component":len(largest),"average_shortest_path_lcc":length,"diameter_lcc":diameter,"clustering_lcc":clustering,
  "reachable_pairs":reachable_pairs,"reachable_pair_mean":reachable_total/reachable_pairs,
  "reachable_fraction":reachable_pairs/(len(graph)*(len(graph)-1)/2),"global_distance":"undefined_disconnected",
  "communities":len(communities),"modularity":nx.community.modularity(graph,communities),
  "baselines":baselines,"sigma_er":sigma,
- "degree_baselines":degree_baselines,"sigma_degree":(clustering/cd)/(length/ld) if cd else None,
- "lcc_signature":signature,"baseline_cache_used":cache_valid,"networkx":nx.__version__,"metric_version":2,
+ "degree_baselines":degree_baselines,"degree_sensitivity":degree_sensitivity,"sigma_degree":(clustering/cd)/(length/ld) if cd else None,
+ "lcc_signature":signature,"baseline_cache_used":cache_valid,"networkx":nx.__version__,"metric_version":3,
  "projection":"Undirected unweighted simple graph, all relation types. Positive PageRank uses sign=+1 only.",
- "random_comparison":"3 G(n,m) LCC references plus 3 connected, degree-preserving rewired LCC references. Rewired controls request 5*m swaps; accepted swaps reported. Exploratory, not a calibrated significance test.",
+ "random_comparison":"20 G(n,m) LCC references plus 20 connected, degree-preserving rewired LCC references. Rewired controls request 5*m swaps; accepted swaps reported. Exploratory, not a calibrated significance test.",
  "method_counts":dict(Counter(e.get("method","unknown") for e in data["edges"])),
  "community_sizes":dict(Counter(membership.values()))}
 data["stats"]=stats

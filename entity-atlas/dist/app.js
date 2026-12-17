@@ -3,7 +3,7 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const fmt=n=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:3});
 const kind={WartimePolitician:'Chính khách / ứng viên',WartimeParty:'Đảng phái',WartimeGovernment:'Chính phủ',WartimeEvent:'Sự kiện',WartimePlace:'Địa điểm',WartimePerson:'Nhân vật lịch sử',WartimeVessel:'Tàu chiến',WartimeDocument:'Văn kiện / tư liệu',WartimeOrganization:'Tổ chức',WartimeTechnology:'Công nghệ',WartimeCrisis:'Khủng hoảng nhân đạo',WartimePolicy:'Chính sách',WartimeProject:'Dự án'};
 const rel={ATTENDED:'tham dự',SIGNED:'ký kết',LED_GOVERNMENT:'lãnh đạo chính phủ',LED_PARTY:'lãnh đạo đảng',ORDERED_INVASION_OF:'ra lệnh xâm lược',REPRESENTED:'đại diện',MILITARY_PACT:'hiệp ước quân sự',NON_AGGRESSION_PACT:'bất tương xâm',INVADED:'xâm lược',DECLARED_WAR_ON:'tuyên chiến',JOINT_DECLARATION:'tuyên bố chung',NOMINATES_CANDIDATE:'đề cử',ELECTORAL_RIVAL:'tranh cử cùng ghế',LEAVES_PARTY:'rời đảng',JOINS_PARTY_AFTER_SWITCH:'gia nhập đảng',DEMANDS_SURRENDER:'yêu cầu đầu hàng',DIRECTED_AID_TO:'viện trợ',CALLED_FOR_RESISTANCE_AGAINST:'kêu gọi kháng cự',EXPRESSED_SUPPORT_FOR:'bày tỏ ủng hộ',OCCURRED_AT:'diễn ra tại',PARTICIPATED_IN:'tham gia',PROCLAIMED_AT:'công bố tại',WROTE:'viết',HID_AT:'ẩn náu tại',LOCATED_IN:'nằm tại',PRESERVED:'lưu giữ',COMMANDED_AT:'tham gia chỉ huy tại',COMMANDED:'chỉ huy',WORKED_AT:'làm việc tại',BASED_AT:'đặt cơ sở tại',STUDIED:'nghiên cứu',ADMINISTERED:'quản lý',USED:'sử dụng',DIRECTED:'điều hành',PART_OF:'thuộc',SIGNED_DURING:'được ký trong',ESTABLISHED:'thành lập',LED_ORGANIZATION:'lãnh đạo tổ chức'};
-let data,nodes,adj,selected,lastContext=[],modelBusy=false,qaEngine,egoView,overview,inspector,historicalMap,qaView;
+let data,nodes,adj,selected,modelBusy=false,qaEngine,egoView,overview,inspector,historicalMap,qaView;
 let qaGraphResult,qaGraphRendered,conversationTopic;
 const namePickers=[],questionChoices=new Map();
 function edgePeriod(e){return e.start_year!=null&&e.end_year!=null?e.start_year+'–'+e.end_year:e.year||'Chưa rõ năm'}
@@ -17,7 +17,7 @@ function openProfile(id){
 }
 function openHistoricalMap(){
  if(!historicalMap)historicalMap=new HistoricalMap(data,{
-  relations:rel,kinds:kind,openProfile,inspectEdge:id=>inspector.open(id),
+  relations:rel,openProfile,inspectEdge:id=>inspector.open(id),
   setYear:(year,mode)=>{
    $('overview-year').value=year;
    $('time-mode').value=mode;
@@ -73,7 +73,7 @@ document.addEventListener('keydown',event=>{
 });
 function select(id){
  selected=nodes.get(id);if(!selected)return;
- namePickers[0]?.close();$('search').value='';lastContext=[];
+ namePickers[0]?.close();$('search').value='';
  const n=selected, incident=adj.get(id)||[], degree=n.degree;
  $('entity').innerHTML='<div class="entitybar"><div class="monogram" aria-hidden="true">'+safe(n.name.split(' ').map(x=>x[0]).slice(0,2).join(''))+'</div><div><h2>'+safe(n.name)+'</h2><small>'+safe(kind[n.kind])+' · '+safe(AtlasVietnamese.country(n.country)||'Thế chiến II')+'</small></div><span class="entity-community">Cộng đồng '+(n.community+1)+'</span></div>';
  const ranked=[...data.nodes].sort((a,b)=>b.pagerank-a.pagerank);
@@ -178,7 +178,6 @@ function answerQuestion(topic=conversationTopic){
  if(result.kind==='path')conversationTopic=result.focusId;
  else if(result.focusId&&['profile','relations','timeline','community','ranking'].includes(result.kind))conversationTopic=result.focusId;
  const graph=qaEngine.evidenceGraph(result);
- lastContext=result.context;
  const turn=document.createElement('article');
  turn.className='qa-turn';
  turn.innerHTML='<p class="qa-prompt">'+safe(prompt)+'</p><section class="qa-reply"><h3>'+
@@ -208,10 +207,14 @@ function answerQuestion(topic=conversationTopic){
      body:JSON.stringify({question:prompt})});
     const answer=await response.json();
     if(!response.ok)throw Error(answer.error||'Không gọi được AI.');
-    heading.textContent=answer.scope==='wwii'?'Diễn giải bằng AI · '+answer.model:
+    heading.textContent=answer.source_url?'Trả lời từ nguồn lịch sử':answer.scope==='wwii'?'Diễn giải bằng AI · '+answer.model:
      answer.scope==='other'?'Ngoài chủ đề Thế chiến II':'Cần làm rõ câu hỏi';
     message.textContent=answer.response;
-    if(answer.scope==='wwii'){
+    if(answer.source_url){
+     const link=document.createElement('a');
+     link.href=answer.source_url;link.target='_blank';link.rel='noreferrer';link.textContent='Xem nguồn Wikipedia';
+     actions.append(link);
+    }else if(answer.scope==='wwii'){
      const note=document.createElement('small');note.textContent='Diễn giải từ kiến thức của mô hình. Đồ thị chưa có bằng chứng cho câu trả lời này.';
      actions.append(note);
     }
@@ -270,16 +273,10 @@ $('qa-form').onsubmit=event=>{event.preventDefault();answerQuestion()};
 $('question').onkeydown=event=>{
  if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();answerQuestion()}
 };
-document.querySelectorAll('[data-question]').forEach(button=>button.onclick=()=>{
- questionChoices.clear();
- $('question').value=button.dataset.question;
- answerQuestion();
-});
 async function localModel(route,body,out){
  if(modelBusy){out.textContent='Một yêu cầu mô hình đang chạy. Vui lòng chờ.';return}
  if(!localRuntime){out.textContent='Chức năng này dùng máy chủ Atlas cục bộ.';return}
  modelBusy=true;
- $('enrich').disabled=true;
  out.textContent='Đang chờ mô hình diễn giải…';
  try{
   const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -293,11 +290,8 @@ async function localModel(route,body,out){
   out.textContent=error.message||'Không gọi được mô hình.';
  }finally{
   modelBusy=false;
-  $('enrich').disabled=false;
  }
 }
-$('enrich').onclick=()=>localModel('/api/enrich',{text:$('enrichtext').value,url:$('sourceurl').value},$('enrichout'));
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({node:selected,relations:adj.get(selected.id),retrieved_paths:lastContext},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='entity-profile.json';a.click();URL.revokeObjectURL(a.href)};
 function setupNameSuggestions(){
  const find=NameSearch.makeIndex(data.nodes,qaEngine.names);
  const labelCounts=new Map();
@@ -309,9 +303,6 @@ function setupNameSuggestions(){
  };
  attach('search','results',node=>openProfile(node.id));
  attach('overview-search','overview-results',node=>openProfile(node.id));
- attach('map-node-query','map-node-query-results',node=>historicalMap?.selectSearchResult(node),
-  ()=>find($('map-node-query').value,{allow:node=>historicalMap?.matchesNodeFilters(node)}));
- attach('review-search','review-search-results',node=>inspector.selectSearchResult(node));
  const question=$('question');
  let fragment;
  const ignore=new Set(['la','co','voi','va','cua','nam','nao','gi','ai','giua','the','bao','nhieu']);
@@ -342,20 +333,12 @@ function setupNameSuggestions(){
 }
 
 $('hops').onchange=draw;$('sign').onchange=draw;$('neighborlimit').onchange=draw;
-function ranking(){const mode=$('rankmode').value;const ranked=data.nodes.slice().sort((a,b)=>b[mode]-a[mode]).slice(0,20);$('ranking').innerHTML=ranked.map((n,i)=>'<div class="rankrow"><span>'+String(i+1).padStart(2,'0')+'</span><button data-entity="'+n.id+'">'+safe(n.name)+'<div class="bar" style="width:'+Math.max(2,n[mode]/ranked[0][mode]*100)+'%"></div></button><small>'+n[mode].toFixed(5)+'</small></div>').join('');bindEntities()}
-$('rankmode').onchange=ranking;
 async function init(){
  try{
- const r=await fetch('graph.json',{cache:'no-store'});if(!r.ok)throw Error('Không đọc được graph.json');data=AtlasVietnamese.localizeGraph(await r.json());AtlasHistory.start(data.nodes,openProfile);AtlasHistory.startDiary(data,openProfile);qaEngine=new GraphQA(data);inspector=new EdgeInspector(data,rel);inspector.beforeOpen=()=>overview?.pause();setupNameSuggestions();$('ask').disabled=false;nodes=new Map(data.nodes.map(n=>[n.id,n]));adj=new Map(data.nodes.map(n=>[n.id,[]]));data.edges.forEach(e=>{adj.get(e.source).push(e);adj.get(e.target).push(e)});
+ const r=await fetch('graph.json',{cache:'no-store'});if(!r.ok)throw Error('Không đọc được graph.json');data=AtlasVietnamese.localizeGraph(await r.json());AtlasHistory.start(data.nodes,openProfile);qaEngine=new GraphQA(data);inspector=new EdgeInspector(data,rel);inspector.beforeOpen=()=>overview?.pause();setupNameSuggestions();$('ask').disabled=false;nodes=new Map(data.nodes.map(n=>[n.id,n]));adj=new Map(data.nodes.map(n=>[n.id,[]]));data.edges.forEach(e=>{adj.get(e.source).push(e);adj.get(e.target).push(e)});
  $('loadstatus').textContent='Đã tải dữ liệu đồ thị.';
- const s=data.stats;$('globalmetrics').innerHTML=metric('Thành phần liên thông',s.components,'Toàn mạng')+metric('Khoảng cách TB',fmt(s.average_shortest_path_lcc),'Thành phần lớn nhất')+metric('Cộng đồng Louvain',s.communities,'Seed 1945')+metric('Modularity',fmt(s.modularity),'Đồ thị đơn vô hướng');
- $('smallworld').innerHTML='<p>Mạng có '+s.components+' thành phần rời nhau. Khoảng cách trung bình toàn mạng khi tính cả cặp không thể đến nhau không xác định. Chỉ '+(s.reachable_fraction*100).toFixed(1)+'% cặp nút có đường đi. Trung bình trên các cặp đến được là '+fmt(s.reachable_pair_mean)+'.</p><table><thead><tr><th>Chỉ số</th><th>Mạng quan sát</th><th>Đối chứng G(n,m), trung bình 3 lần</th></tr></thead><tbody><tr><td>Khoảng cách trung bình</td><td>'+fmt(s.average_shortest_path_lcc)+'</td><td>'+fmt(s.baselines.reduce((a,b)=>a+b.path_length,0)/3)+'</td></tr><tr><td>Hệ số phân cụm</td><td>'+fmt(s.clustering_lcc)+'</td><td>'+fmt(s.baselines.reduce((a,b)=>a+b.clustering,0)/3)+'</td></tr></tbody></table><p>Đo trên thành phần lớn nhất ('+fmt(s.largest_component)+' nút), đường kính '+s.diameter_lcc+'. Chỉ số σ so với G(n,m) = '+fmt(s.sigma_er)+'. Đối chứng giữ số nút và cạnh, chưa giữ phân phối bậc. Kết quả này là kiểm tra định lượng bước đầu cho giả thuyết thế giới nhỏ.</p><p>PageRank và Louvain dùng đồ thị đơn vô hướng, không trọng số. PageRank cạnh dương được tính riêng. K-core cho biết mức lõi cấu trúc của một nút.</p>';
- $('communities').innerHTML=Object.entries(s.community_sizes).sort((a,b)=>Number(a[0])-Number(b[0])).map(([id,size])=>{let group=data.nodes.filter(n=>n.community===Number(id)).sort((a,b)=>b.pagerank-a.pagerank);return '<div class="rankrow"><span>'+(+id+1)+'</span><button data-entity="'+group[0].id+'">'+safe(group[0].name)+'<small> · Hạt nhân theo PageRank</small></button><b>'+size+'</b></div>'}).join('');
- $('methods').innerHTML=Object.entries(s.method_counts).map(([m,c])=>'<div class="rankrow"><span></span><span>'+safe(AtlasVietnamese.method(m))+'</span><strong>'+fmt(c)+'</strong></div>').join('');
- renderDegreeComparison(s);
  $('search').labels[0].textContent='Tìm trong '+fmt(data.nodes.length)+' thực thể';
  selected=data.nodes.find(n=>n.name==='Adolf Hitler')||data.nodes[0];
- ranking();
  if(!$('explore').hidden&&!$('overview').hidden)go('explore');
  if(!$('historical-map').hidden)openHistoricalMap();
  }catch(e){
@@ -365,53 +348,4 @@ async function init(){
  }
 }
 const localRuntime=['127.0.0.1','localhost'].includes(location.hostname);
-if(!localRuntime){$('enrich').disabled=true;$('enrich').textContent='Trích xuất Qwen cần bản cục bộ'}
 init();
-
-function renderDegreeComparison(s){
- const ds=s.degree_baselines;if(!ds)return;
- const c=ds.reduce((v,x)=>v+x.clustering,0)/ds.length,l=ds.reduce((v,x)=>v+x.path_length,0)/ds.length;
- $('smallworld').insertAdjacentHTML('beforeend','<h3>Đối chứng bảo toàn bậc</h3><p>Ba mạng được đổi cạnh và giữ liên thông, giữ bậc từng nút. Khoảng cách trung bình '+fmt(l)+', clustering '+fmt(c)+', σ = '+fmt(s.sigma_degree)+'. Đề nghị 5 × số cạnh phép đổi; số phép đổi thành công được lưu trong analysis.json.</p><p><strong>Clustering gần đối chứng bảo toàn bậc. Chưa có bằng chứng mạnh để khẳng định tính thế giới nhỏ.</strong> Cần nhiều lần ngẫu nhiên hóa và kiểm tra hội tụ để kết luận. Kết quả ER chịu ảnh hưởng mạnh của phân phối bậc.</p>');
-}
-
-async function loadEvaluationJson(file){
- const response=await fetch(file);
- if(!response.ok)throw new Error('Không đọc được '+file);
- return response.json();
-}
-
-async function renderEvaluation(){
- const [auditResult,modelResult]=await Promise.allSettled([
-  loadEvaluationJson('audit_stats.json'),
-  loadEvaluationJson('model_status.json')
- ]);
- const percent=value=>Number(value).toLocaleString('vi-VN',{style:'percent',maximumFractionDigits:2});
- let summary='';
- if(auditResult.status==='fulfilled'){
-  const categories=Object.entries(auditResult.value);
-  const total=categories.reduce((sum,[,row])=>sum+row.sample,0);
-  const matched=categories.reduce((sum,[,row])=>sum+row.matched,0);
-  summary+=metric('Khớp nguồn Wikipedia',total?percent(matched/total):'Chưa có mẫu',fmt(matched)+'/'+fmt(total)+' cạnh thuộc '+categories.length+' loại');
-  $('audit-rows').innerHTML=categories.map(([type,row])=>
-   '<tr><th scope="row">'+safe(rel[type]||type)+'</th><td>'+fmt(row.matched)+'/'+fmt(row.sample)+
-   '</td><td>'+percent(row.wilson_lower_95)+'</td></tr>'
-  ).join('');
-  $('audit-note').textContent='Đo mức khớp với bảng Wikipedia trong mẫu đối chiếu. Cận dưới Wilson được tính riêng cho từng loại.';
- }else{
-  $('audit-note').textContent='Không tải được kết quả đối chiếu. Vui lòng thử tải lại trang.';
- }
- if(modelResult.status==='fulfilled'){
-  const model=modelResult.value;
-  summary+=metric('Đoạn đã chạy thử',fmt(model.development_paragraphs),'Tập phát triển');
-  summary+=metric('Độ chính xác ngoài mẫu',model.held_out_accuracy==null?'Chưa đo':percent(model.held_out_accuracy),'Tập văn bản giữ riêng');
-  $('modelrun').innerHTML='<dl class="atlas-model-results"><div><dt>Đề xuất</dt><dd>'+fmt(model.raw_relations)+
-   '</dd></div><div><dt>Qua kiểm tra kiểu</dt><dd>'+fmt(model.validated_after_domain_range_guard)+
-   '</dd></div><div><dt>Bị loại</dt><dd>'+fmt(model.rejected_after_domain_range_guard)+
-   '</dd></div></dl><p>Ca phát triển phát hiện hai lỗi: gán kiểu sự kiện cho quốc gia và gán nhãn hiệp ước cho hành động xâm lược.</p>';
- }else{
-  $('modelrun').textContent='Không tải được kết quả chạy mô hình. Vui lòng thử tải lại trang.';
- }
- $('evaluation-metrics').innerHTML=summary;
-}
-
-renderEvaluation();

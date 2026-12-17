@@ -18,12 +18,17 @@ def scores(gold,pred):
  return dict(tp=tp,fp=fp,fn=fn,precision=p,recall=r,f1=f,precision_wilson_lower_95=lower)
 def evaluate(gold,pred):
  lookup={r['paragraph_id']:r for r in pred}
+ if len(lookup)!=len(pred):raise ValueError('Duplicate prediction paragraph IDs.')
  ge=set();pe=set();gr=set();pr=set();types=set()
  for row in gold:
   if row.get('annotated') is not True:raise ValueError('Unannotated gold row: '+row['paragraph_id'])
-  key=row['paragraph_id'];p=lookup.get(key,{});raw=p.get('raw','{}')
+  key=row['paragraph_id']
+  if key not in lookup:raise ValueError('Missing prediction for '+key)
+  raw=lookup[key].get('raw')
   try:raw=json.loads(raw) if isinstance(raw,str) else raw
-  except (ValueError,TypeError):raw={}
+  except (ValueError,TypeError) as exc:raise ValueError('Invalid prediction for '+key) from exc
+  if not isinstance(raw,dict) or any(not isinstance(raw.get(k),list) for k in ('entities','relations')):
+   raise ValueError('Incomplete prediction for '+key)
   for source,dest in [(row,ge),(raw,pe)]:
    for e in source.get('entities',[]):dest.add((key,e['name'],e['type']))
   for source,dest in [(row,gr),(raw,pr)]:

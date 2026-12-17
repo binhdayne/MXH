@@ -31,9 +31,111 @@
       "nodes": 1914,
       "clustering": 0.0014259628679691376,
       "path_length": 5.644866204449455
+    },
+    {
+      "seed": 44,
+      "nodes": 1914,
+      "clustering": 0.0024721389141451836,
+      "path_length": 5.687319506145326
+    },
+    {
+      "seed": 45,
+      "nodes": 1926,
+      "clustering": 0.002665694176597603,
+      "path_length": 5.693036641447857
+    },
+    {
+      "seed": 46,
+      "nodes": 1917,
+      "clustering": 0.000652436880918884,
+      "path_length": 5.674620988126237
+    },
+    {
+      "seed": 47,
+      "nodes": 1924,
+      "clustering": 0.001133963633963634,
+      "path_length": 5.671405234587762
+    },
+    {
+      "seed": 48,
+      "nodes": 1919,
+      "clustering": 0.0017493854648622756,
+      "path_length": 5.713123417056046
+    },
+    {
+      "seed": 49,
+      "nodes": 1924,
+      "clustering": 0.0011063261063261063,
+      "path_length": 5.718390897798074
+    },
+    {
+      "seed": 50,
+      "nodes": 1908,
+      "clustering": 0.0018930318458620346,
+      "path_length": 5.646303643533313
+    },
+    {
+      "seed": 51,
+      "nodes": 1930,
+      "clustering": 0.003062340653014228,
+      "path_length": 5.732607031482929
+    },
+    {
+      "seed": 52,
+      "nodes": 1923,
+      "clustering": 0.0014139613203575762,
+      "path_length": 5.683981032498324
+    },
+    {
+      "seed": 53,
+      "nodes": 1917,
+      "clustering": 0.0022281839183247634,
+      "path_length": 5.708292902859047
+    },
+    {
+      "seed": 54,
+      "nodes": 1923,
+      "clustering": 0.0014383490202522964,
+      "path_length": 5.686015120105324
+    },
+    {
+      "seed": 55,
+      "nodes": 1925,
+      "clustering": 0.0011482168625025768,
+      "path_length": 5.7296157896157895
+    },
+    {
+      "seed": 56,
+      "nodes": 1922,
+      "clustering": 0.0021187420511041737,
+      "path_length": 5.716748615039101
+    },
+    {
+      "seed": 57,
+      "nodes": 1918,
+      "clustering": 0.0011983382160650148,
+      "path_length": 5.662388496972644
+    },
+    {
+      "seed": 58,
+      "nodes": 1923,
+      "clustering": 0.0024907980446201975,
+      "path_length": 5.6939112111830985
+    },
+    {
+      "seed": 59,
+      "nodes": 1923,
+      "clustering": 0.0011857299688812948,
+      "path_length": 5.7027623872904964
+    },
+    {
+      "seed": 60,
+      "nodes": 1925,
+      "clustering": 0.0012298495155638014,
+      "path_length": 5.686731646731647
     }
   ],
-  "sigma_er": 241.86930556705138,
+  "sigma_er": 226.9934570709131,
   "degree_baselines": [
     {
       "seed": 1941,
@@ -55,15 +157,143 @@
       "successful_swaps": 13108,
       "clustering": 0.19076143489601083,
       "path_length": 3.0688658854470012
+    },
+    {
+      "seed": 1944,
+      "nodes": 1966,
+      "successful_swaps": 13311,
+      "clustering": 0.20303709141251164,
+      "path_length": 3.0803077249630486
+    },
+    {
+      "seed": 1945,
+      "nodes": 1966,
+      "successful_swaps": 13282,
+      "clustering": 0.195862940949519,
+      "path_length": 3.0635371286423916
+    },
+    {
+      "seed": 1946,
+      "nodes": 1966,
+      "successful_swaps": 13386,
+      "clustering": 0.20404029392073986,
+      "path_length": 3.056005529109363
+    },
+    {
+      "seed": 1947,
+      "nodes": 1966,
+      "successful_swaps": 13262,
+      "clustering": 0.19819142691852823,
+      "path_length": 3.0988871890846683
+    },
+    {
+      "seed": 1948,
+      "nodes": 1966,
+      "successful_swaps": 13247,
+      "clustering": 0.1961630222021426,
+      "path_length": 3.0785340612291914
+    },
+    {
+      "seed": 1949,
+      "nodes": 1966,
+      "successful_swaps": 13186,
+      "clustering": 0.2004136234156339,
+      "path_length": 3.096713855647794
+    },
+    {
+      "seed": 1950,
+      "nodes": 1966,
+      "successful_swaps": 13070,
+      "clustering": 0.19223239475351261,
+      "path_length": 3.0857146555049066
+    },
+    {
+      "seed": 1951,
+      "nodes": 1966,
+      "successful_swaps": 13226,
+      "clustering": 0.19251774840642694,
+      "path_length": 3.0759874611396283
+    },
+    {
+      "seed": 1952,
+      "nodes": 1966,
+      "successful_swaps": 13349,
+      "clustering": 0.1974461384407332,
+      "path_length": 3.0875431961668984
+    },
+    {
+      "seed": 1953,
+      "nodes": 1966,
+      "successful_swaps": 13156,
+      "clustering": 0.18973663779555733,
+      "path_length": 3.063931621276717
+    },
+    {
+      "seed": 1954,
+      "nodes": 1966,
+      "successful_swaps": 13342,
+      "clustering": 0.1991518608781557,
+      "path_length": 3.0664683849357655
+    },
+    {
+      "seed": 1955,
+      "nodes": 1966,
+      "successful_swaps": 13077,
+      "clustering": 0.19909999583696883,
+      "path_length": 3.0752316091106056
+    },
+    {
+      "seed": 1956,
+      "nodes": 1966,
+      "successful_swaps": 12997,
+      "clustering": 0.1999476948100212,
+      "path_length": 3.0734558745492713
+    },
+    {
+      "seed": 1957,
+      "nodes": 1966,
+      "successful_swaps": 13187,
+      "clustering": 0.18765356520532456,
+      "path_length": 3.0486603040492444
+    },
+    {
+      "seed": 1958,
+      "nodes": 1966,
+      "successful_swaps": 13105,
+      "clustering": 0.2076370159839713,
+      "path_length": 3.059680212466899
+    },
+    {
+      "seed": 1959,
+      "nodes": 1966,
+      "successful_swaps": 13055,
+      "clustering": 0.19670018551275437,
+      "path_length": 3.0670104240278113
+    },
+    {
+      "seed": 1960,
+      "nodes": 1966,
+      "successful_swaps": 13077,
+      "clustering": 0.20398773325000774,
+      "path_length": 3.0921621768538436
     }
   ],
-  "sigma_degree": 1.0349671320345888,
+  "degree_sensitivity": {
+    "samples": 20,
+    "clustering_min": 0.18765356520532456,
+    "clustering_max": 0.2076370159839713,
+    "path_length_min": 3.0486603040492444,
+    "path_length_max": 3.0988871890846683,
+    "clustering_at_least_observed": 15,
+    "path_at_most_observed": 0
+  },
+  "sigma_degree": 1.0494588686393977,
   "lcc_signature": "5852b934516e77506eefa1260c45c3b9f6f8772963bf61d822d24a8f970566ed",
-  "baseline_cache_used": true,
+  "baseline_cache_used": false,
   "networkx": "3.4.2",
-  "metric_version": 2,
+  "metric_version": 3,
   "projection": "Undirected unweighted simple graph, all relation types. Positive PageRank uses sign=+1 only.",
-  "random_comparison": "3 G(n,m) LCC references plus 3 connected, degree-preserving rewired LCC references. Rewired controls request 5*m swaps; accepted swaps reported. Exploratory, not a calibrated significance test.",
+  "random_comparison": "20 G(n,m) LCC references plus 20 connected, degree-preserving rewired LCC references. Rewired controls request 5*m swaps; accepted swaps reported. Exploratory, not a calibrated significance test.",
   "method_counts": {
     "nlp": 10,
     "manual": 46,

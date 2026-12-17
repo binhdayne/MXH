@@ -25,7 +25,7 @@ Mở http://127.0.0.1:8765. Tìm tên hoặc bấm một nút để xem hồ sơ
 
 Trang mở đầu **Tìm hiểu Thế chiến II** có tám nhóm chủ đề, nguồn tham khảo và tra cứu trực tiếp Wikipedia tiếng Việt/Anh. Yêu cầu tìm kiếm được trình duyệt gửi tới Wikipedia khi bấm tra cứu. **Toàn cảnh mạng** là mục khám phá tập dữ liệu quan hệ chính trị hiện có. Chọn một kết quả tìm kiếm, bấm đúp vào một nút hoặc bấm **Mở hồ sơ** trong khung chi tiết để xem hồ sơ thực thể. Trong hồ sơ, bấm **Quay lại toàn cảnh** để trở về đồ thị toàn mạng. Mục **Hỏi đáp** lưu các lượt trao đổi trong phiên hiện tại. Hỏi “Adolf Hitler là ai?” để xem phần giới thiệu dựa trên tối đa ba quan hệ có nguồn. Câu nối tiếp như “Ông ấy có liên hệ gì với Stalin?” dùng thực thể đã xác định trong cuộc hội thoại. Khung đồ thị mặc định ẩn, tự mở khi câu trả lời có cạnh được trích và có thể đóng bằng nút ở góc trên bên phải. Bấm **Xem đồ thị** ở lượt trước để mở lại kết quả tương ứng. Câu trả lời chỉ có chỉ số sẽ không tự mở khung đồ thị.
 
-Bố cục web dùng các thành phần HTML/CSS của [Tabler Core 1.4.0](https://github.com/tabler/tabler), lưu tại `dist/vendor/tabler/`. Mục **Dữ liệu & đánh giá** đọc số liệu từ `dist/audit_stats.json` và nhật ký mô hình từ `dist/model_status.json`. Khi có kết quả đối chiếu mới, cập nhật bản sao của `evaluation/audit_stats.json` trong `dist/` trước khi phát hành web.
+Bố cục web dùng các thành phần HTML/CSS của [Tabler Core 1.4.0](https://github.com/tabler/tabler), lưu tại `dist/vendor/tabler/`. Kết quả đối chiếu và nhật ký mô hình được lưu trong thư mục `evaluation/`.
 
 Giao diện dùng Canvas và [D3 7.9.0](https://d3js.org/d3-force) được lưu trong `dist/vendor/`, không phụ thuộc CDN khi chạy. Bố cục toàn mạng được tính sẵn theo các cộng đồng để tránh chạy mô phỏng lớn khi mở trang; vị trí và khoảng cách trên hình chỉ phục vụ hiển thị, không thay đổi cạnh hay các chỉ số phân tích.
 
@@ -50,7 +50,6 @@ Bố cục giữ cùng hệ tọa độ khi đổi năm. Các điểm PageRank, 
 
 Bấm cạnh trên mạng lân cận/toàn cảnh hoặc nút **Xem bằng chứng** trong danh sách bằng chứng để mở hộp đối chiếu. Hộp hiển thị thực thể, loại quan hệ, thời gian, dấu, liên kết Wikipedia và trích dẫn nếu có. Khi một cặp có nhiều quan hệ, dùng danh sách chọn để xem từng bản ghi.
 
-Trong **Dữ liệu & đánh giá**, danh sách cạnh hỗ trợ tìm kiếm, lọc trạng thái, phân trang và xuất JSON cho các bản duyệt đã lưu trên trình duyệt. Khi nội dung cạnh thay đổi, bản duyệt cũ được đánh dấu cần duyệt lại.
 
 ### Bản đồ sự kiện
 
@@ -137,7 +136,7 @@ Kết quả batch lưu raw của mô hình, đề xuất qua kiểm tra, đề x
 - Đồ thị đơn vô hướng không trọng số gộp cạnh song song, bỏ self-loop để phân tích cấu trúc. Snapshot giữ đầy đủ dấu và chiều gốc.
 - PageRank dùng power iteration, teleportation đều, phân phối lại dangling, α=0,85 và tolerance 10⁻¹². Nhánh cạnh dương vẫn giữ mọi nút.
 - BFS từ mọi nút tính khoảng cách chính xác. Mạng rời nhau nên báo riêng LCC, các cặp đến được và tỷ lệ cặp đến được.
-- ER gồm 3 G(n,m), seed 41–43; khoảng cách trên LCC của từng mẫu. Đối chứng bảo toàn bậc dùng LCC gốc, giữ liên thông, seed 1941–1943, đề nghị 5m swaps, lưu số thành công. Đây là đối chiếu thăm dò, chưa là kiểm định ý nghĩa thống kê.
+- Đối chứng gồm 20 mạng G(n,m) (seed 41–60) và 20 mạng đổi cạnh bảo toàn bậc (seed 1941–1960). Với G(n,m), phép đo dùng thành phần lớn nhất của mỗi mẫu. Với đổi cạnh, chương trình dùng thành phần lớn nhất của Atlas, đề nghị 5 lần số cạnh phép đổi và kiểm tra lại bậc cùng tính liên thông. Số mẫu và khoảng dao động được lưu trong `analysis.json`. Đây là đối chiếu thăm dò.
 - Louvain seed 1945. Hạt nhân là nút PageRank cao nhất của cộng đồng. k-core mô tả lõi cấu trúc, không phải điểm ảnh hưởng chính trị.
 
 ## GraphRAG và tính kiểm chứng
@@ -200,11 +199,15 @@ Chạy `python crawl_wikipedia.py` để tải lại các bài hạt giống và
 | Thu thập Wikipedia | 52 bài hạt giống trong wiki-crawl.json cùng các bài tiểu sử liên kết. Corpus NLP riêng có 24 đoạn từ 4 bài, chia theo bài thành 12 đoạn phát triển và 12 đoạn giữ riêng. |
 | Nhận dạng thực thể và quan hệ | Qwen2.5-3B-Instruct sinh đề xuất từ văn bản. graph_core.py kiểm tra kiểu thực thể, chiều quan hệ, dấu, năm và trích dẫn nguyên văn. Bảng Wikipedia được trích bằng bộ quy tắc riêng. |
 | Chất lượng | evaluation/graph_sample.csv gồm 297 cạnh thuộc 37 loại cho hai người duyệt độc lập. evaluate.py đo precision, recall, F1 sau khi có nhãn chuẩn văn bản. Kết quả đối chiếu trước đây 200/200 chỉ áp dụng cho hai loại cạnh bầu cử. |
-| Khoảng cách và thế giới nhỏ | 21 thành phần. Trong 44,57% cặp nút đến được nhau, khoảng cách trung bình là 3,000. Thành phần lớn nhất có 1.966 nút và trung bình 2,856 bước. Chỉ số sigma so với đối chứng bảo toàn bậc là 1,035. |
-| Xếp hạng, cộng đồng và hạt nhân | Trang Phân tích mạng hiển thị PageRank, PageRank cạnh dương và 58 cộng đồng Louvain, modularity 0,747. Hạt nhân mỗi cộng đồng chọn theo PageRank cao nhất trong nhóm. Hồ sơ hiển thị cả k-core. |
+| Khoảng cách và thế giới nhỏ | 21 thành phần. Trong 44,57% cặp nút đến được nhau, khoảng cách trung bình là 3,000. Thành phần lớn nhất có 1.966 nút và trung bình 2,856 bước. Sigma so với đối chứng bảo toàn bậc là 1,049. Có 15/20 đối chứng phân cụm bằng hoặc cao hơn Atlas. |
+| Xếp hạng, cộng đồng và hạt nhân | Bản phân tích gồm PageRank, PageRank cạnh dương và 58 cộng đồng Louvain, modularity 0,747. Hạt nhân mỗi cộng đồng chọn theo PageRank cao nhất trong nhóm. Hồ sơ hiển thị cả k-core. |
 | Mô hình nhỏ và GraphRAG | Qwen2.5-3B-Instruct có 3,09 tỷ tham số. GraphStore truy xuất đường đi tối đa 4 bước, giữ ID và nguồn từng cạnh rồi cấp dữ kiện cho mô hình diễn giải. |
 | Ứng dụng chân dung toàn cảnh | Hồ sơ hiển thị mạng lân cận, các chỉ số, dòng thời gian, trích dẫn và đường liên hệ 2–3 bước. Phạm vi danh sách đích phụ thuộc bộ lọc và giới hạn nút hiện dùng. |
 
-**Kịch bản trình bày.** Mở *Nhật ký Anne Frank*, đặt *Số bước* bằng 3 rồi chọn *Amsterdam* trong *Đường liên hệ nhiều bước*. Đọc các cạnh theo chiều gốc: Anne Frank viết nhật ký, Anne Frank ẩn náu tại ngôi nhà và ngôi nhà nằm tại Amsterdam. Bấm *Bằng chứng* để kiểm tra từng bước. Trang *Phân tích mạng* trình bày các kết quả toàn mạng trên cùng bộ dữ liệu.
+**Kịch bản trình bày.** Mở *Nhật ký Anne Frank*, đặt *Số bước* bằng 3 rồi chọn *Amsterdam* trong *Đường liên hệ nhiều bước*. Đọc các cạnh theo chiều gốc: Anne Frank viết nhật ký, Anne Frank ẩn náu tại ngôi nhà và ngôi nhà nằm tại Amsterdam. Bấm *Bằng chứng* để kiểm tra từng bước. Xem số liệu toàn mạng trong `analysis.json`.
 
 Ở lần chạy Qwen trên câu mở đầu bài Nhật ký Anne Frank, mô hình trả 8 bản ghi thực thể và đề xuất 2 cạnh. Bộ kiểm tra loại cả 2. Xem đầu vào, đầu ra thô và lý do tại `evaluation/qwen_wiki_diary.json`. Đây là ca kiểm tra chức năng, chưa dùng để ước lượng precision.
+
+### Kiểm tra bổ sung
+
+Ba câu lịch sử đã đối chiếu về tem phiếu ở Anh, sơ tán trẻ em và mốc kết thúc chiến tranh trả lời kèm nguồn Wikipedia qua localhost. Câu ngoài chủ đề tiếp tục qua bộ phân loại Qwen. Lượt chạy thăm dò cũ trên 3 đoạn giữ riêng có 14 đề xuất cạnh, 1 qua bộ kiểm tra cấu trúc. Tệp `evaluation/assistant_pilot_predictions.jsonl` lưu phản hồi gốc. Chỉ số precision, recall và F1 cần nhãn chuẩn. `evaluate.py` báo lỗi khi thiếu hoặc trùng kết quả của đoạn văn.

@@ -71,7 +71,8 @@ class GraphQA{
    if(highlights.length===3)break;
   }
   const context=this.context(highlights);
-  const intro=node.summary||`${node.name} là ${profileKinds[node.kind]||'một thực thể'} được ghi nhận trong Atlas.`;
+  const vietnameseSummary=node.summary_url?.startsWith('https://vi.wikipedia.org/')?node.summary:null;
+  const intro=vietnameseSummary||`${node.name} là ${profileKinds[node.kind]||'một thực thể'} được ghi nhận trong Atlas.`;
   const summary=context.length?context.map(edge=>this.fact(edge)).join(' '):'Atlas chưa có quan hệ phù hợp để giới thiệu thêm.';
   return {text:intro+' '+summary,context,profileId:node.id};
  }
@@ -137,6 +138,7 @@ class GraphQA{
    if(!m.ids.includes(topicId))m.ids.unshift(topicId);
   }
   if(m.ids.length>2)return result('clarify','Hãy hỏi tối đa hai thực thể','Có nhiều hơn hai thực thể trong câu hỏi. Hãy tách câu hỏi để truy xuất bằng chứng rõ ràng.');
+  if(/\b(?:bo|ba|cha|me|cha me|bo me|than phu|than mau|vo|chong|anh trai|chi gai|em trai|em gai|con) (?:cua|ruot cua)\b/.test(q))return result('unsupported','Chưa có dữ liệu về người thân','Đồ thị chưa lưu quan hệ gia đình để trả lời câu hỏi này.');
   if(/tai sao|vi sao|nguyen nhan|why|sinh ngay|ngay sinh|born|vo cua|chong cua|bao nhieu tuoi|qua doi|died/.test(q))return result('unsupported','Chưa đủ dữ liệu để trả lời','Snapshot chưa lưu dữ liệu cần thiết cho câu hỏi này. Có thể hỏi về quan hệ, năm, PageRank, cộng đồng hoặc dòng thời gian.');
   const fallback=this.nodes.has(topicId)?topicId:selectedId;
   const id=m.ids[0]||fallback,n=this.nodes.get(id),yearMatch=q.match(/\b(?:18|19|20)\d{2}\b/),year=yearMatch?Number(yearMatch[0]):null;

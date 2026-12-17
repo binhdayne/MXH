@@ -29,7 +29,7 @@ class TimeMachine{
   const f=ExploreModel.frame(base.edges,year,$('time-mode').value);
   const label=f.baseline?'Khung đầu 1939':String(Number(year)-1)+' → '+year;
   $('time-summary').textContent=label+' · '+f.current.length+' cạnh trong khung · '+f.added.length+' cạnh mới trên khung · '+f.removed.length+' cạnh không còn trong khung · '+f.unknown+' cạnh thiếu thời gian được bỏ qua. Chỉ số node và cộng đồng vẫn thuộc toàn mạng.';
-  const group=(title,edges)=>'<div><h3>'+safe(title)+' ('+edges.length+')</h3>'+edges.slice(0,6).map(e=>'<button type="button" class="time-change" data-review-edge="'+safe(e.id)+'">'+safe(this.overview.nodes.get(e.source).name)+' → '+safe(this.overview.nodes.get(e.target).name)+'<small>'+safe(this.overview.options.relations[e.relation]||e.relation)+' · '+safe(e.start_year!=null?e.start_year+'–'+e.end_year:e.year)+'</small></button>').join('')+(edges.length>6?'<small>Hiển thị 6 bản ghi đầu; dùng bộ lọc hoặc hàng chờ duyệt để xem thêm.</small>':'')+'</div>';
+  const group=(title,edges)=>'<div><h3>'+safe(title)+' ('+edges.length+')</h3>'+edges.slice(0,6).map(e=>'<button type="button" class="time-change" data-review-edge="'+safe(e.id)+'">'+safe(this.overview.nodes.get(e.source).name)+' → '+safe(this.overview.nodes.get(e.target).name)+'<small>'+safe(this.overview.options.relations[e.relation]||e.relation)+' · '+safe(e.start_year!=null?e.start_year+'–'+e.end_year:e.year)+'</small></button>').join('')+(edges.length>6?'<small>Hiển thị 6 bản ghi đầu; dùng bộ lọc để xem thêm.</small>':'')+'</div>';
   $('time-changes').innerHTML=group(f.baseline?'Có trong khung đầu':'Xuất hiện trên khung',f.added)+group('Không còn trên khung',f.removed);
   return f;
  }

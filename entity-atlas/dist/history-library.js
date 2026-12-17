@@ -126,36 +126,5 @@ function start(nodes,openProfile){
   }
  };
 }
-function startDiary(data,openProfile){
- const ids=['diary','anne','annex','amsterdam'].map(key=>'history:topic:'+key);
- const nodes=ids.map(id=>data.nodes.find(n=>n.id===id));
- const chapters=[
-  {source:1,target:0,type:'WROTE',label:'được viết bởi',next:'Anne ẩn náu ở đâu?',caption:'Anne Frank viết cuốn nhật ký khi còn là một thiếu nữ.'},
-  {source:1,target:2,type:'HID_AT',label:'ẩn náu tại',next:'Ngôi nhà ở thành phố nào?',caption:'Anne cùng gia đình ẩn náu ở phần nhà phía sau văn phòng Opekta.'},
-  {source:2,target:3,type:'LOCATED_IN',label:'nằm ở',next:'Kể lại từ đầu',caption:'Ngôi nhà nằm trên phố Prinsengracht ở Amsterdam. Đó là mối liên hệ giữa cuốn nhật ký và thành phố này.'}
- ];
- const edges=chapters.map(c=>data.edges.find(e=>e.source===ids[c.source]&&e.target===ids[c.target]&&e.relation===c.type));
- if(nodes.some(n=>!n)||edges.some(e=>!e))return;
- let step=0;
- function render(){
-  const chain=$('diary-chain');
-  chain.replaceChildren();
-  nodes.slice(0,step+2).forEach((node,index)=>{
-   if(index)chain.append(element('span',chapters[index-1].label));
-   const button=element('button',node.name);
-   button.type='button';button.className='story-node';
-   button.onclick=()=>openProfile(node.id);
-   chain.append(button);
-  });
-  $('diary-progress').textContent='Bước '+(step+1)+' / '+chapters.length;
-  $('diary-caption').textContent=chapters[step].caption;
-  $('diary-next').textContent=chapters[step].next;
-  $('diary-back').disabled=step===0;
-  $('diary-proof').dataset.reviewEdge=edges[step].id;
- }
- $('diary-next').onclick=()=>{step=(step+1)%chapters.length;render()};
- $('diary-back').onclick=()=>{step=Math.max(0,step-1);render()};
- render();$('diary-story').hidden=false;
-}
-root.AtlasHistory={start,startDiary};
+root.AtlasHistory={start};
 })(globalThis);
