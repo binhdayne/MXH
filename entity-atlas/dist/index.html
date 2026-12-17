@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entity Atlas · Tìm hiểu Thế chiến II</title><link rel="stylesheet" href="style.css?v=tabler4"><link rel="stylesheet" href="historical-map.css?v=mapEventsOnly1"><link rel="stylesheet" href="name-search.css?v=name1"><link rel="stylesheet" href="atlas-theme.css?v=compose1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entity Atlas · Tìm hiểu Thế chiến II</title><link rel="preload" href="vendor/montserrat-variable.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css?v=montserrat1"><link rel="stylesheet" href="historical-map.css?v=mapEventsOnly1"><link rel="stylesheet" href="name-search.css?v=name1"><link rel="stylesheet" href="atlas-theme.css?v=overviewPane2"></head>
 <body>
 <aside class="atlas-sidebar">
 <div class="atlas-brand"><span class="avatar atlas-logo" aria-hidden="true">A</span><div><strong>Entity Atlas</strong><small>Thế chiến II · 1939–1945</small></div></div>
@@ -9,7 +9,14 @@
 </aside>
 <main class="atlas-content"><div id="loadstatus" class="visually-hidden" role="status">Đang đọc dữ liệu…</div>
 <section id="history" class="page">
-<h1>Tìm hiểu Thế chiến II</h1>
+<div class="history-masthead">
+ <div class="history-masthead-copy">
+  <span class="history-period">1939–1945</span>
+  <h1>Tìm hiểu<br>Thế chiến II</h1>
+  <p>Khám phá các mối liên hệ giữa nhân vật, địa điểm và sự kiện qua dữ liệu Wikipedia.</p>
+ </div>
+ <img class="history-masthead-map" src="atlas-world.png" width="1000" height="510" alt="" fetchpriority="high">
+</div>
 <form id="history-search" class="history-search" role="search">
  <label for="history-query">Nhân vật, sự kiện hoặc chủ đề</label>
  <input id="history-query" class="form-control" type="search" maxlength="160" placeholder="Ví dụ: Việt Nam năm 1945, Hội nghị Yalta, hậu phương…" required>
@@ -19,7 +26,10 @@
  <div class="history-results-head"><p id="history-status" role="status"></p></div>
  <div id="history-results"></div>
 </section>
-<div id="history-topics" class="history-topics" aria-label="Chủ đề Thế chiến II"></div>
+<section class="history-directory" aria-labelledby="history-directory-title">
+ <h2 id="history-directory-title">Khám phá theo chủ đề</h2>
+ <div id="history-topics" class="history-topics"></div>
+</section>
 </section>
 <section id="explore" class="page" hidden>
 <section id="profile" aria-labelledby="profile-title" hidden>
@@ -51,7 +61,7 @@
 </details>
 <button id="overview-details-toggle" class="overview-details-toggle" type="button" aria-controls="overview-selection" aria-expanded="false" title="Mở khung chi tiết">Chi tiết</button>
 </div>
-<div class="overview-workspace"><section class="card overview-network" aria-label="Bản đồ toàn mạng"><div id="overview-graph"></div><details class="overview-legend"><summary>Chú giải</summary><div class="atlas-legend node-legend"><span class="politician">● Chính khách</span><span class="party">■ Đảng phái</span><span class="government">◆ Chính phủ</span><span class="event">▲ Sự kiện</span><span class="place">● Địa điểm</span></div><div class="atlas-legend"><span class="green">Cạnh +</span><span class="red">Cạnh −</span><span class="gray">Bối cảnh</span></div><p class="filter-note">Bố trí theo cộng đồng Louvain. Nhãn được chọn để tránh chồng lấn; rê chuột để đọc tên đầy đủ.</p></details></section><aside id="overview-selection" class="card overview-selection" aria-label="Chi tiết trên đồ thị" hidden><h2>Khám phá thực thể</h2><p>Chọn một nút trên đồ thị.</p></aside></div></section>
+<div class="overview-workspace"><section class="card overview-network" aria-label="Bản đồ toàn mạng"><div id="overview-graph"></div><details class="overview-legend"><summary>Chú giải</summary><div class="atlas-legend node-legend"><span class="politician">● Chính khách</span><span class="party">■ Đảng phái</span><span class="government">◆ Chính phủ</span><span class="event">▲ Sự kiện</span><span class="place">● Địa điểm</span></div><div class="atlas-legend"><span class="green">Cạnh +</span><span class="red">Cạnh −</span><span class="gray">Bối cảnh</span></div><p class="filter-note">Bố trí theo cộng đồng Louvain. Nhãn được chọn để tránh chồng lấn; rê chuột để đọc tên đầy đủ.</p></details></section><aside id="overview-selection" tabindex="0" class="card overview-selection" aria-label="Chi tiết trên đồ thị" hidden><h2>Khám phá thực thể</h2><p>Chọn một nút trên đồ thị.</p></aside></div></section>
 </section>
 
 <section id="qa" class="page" hidden>
@@ -113,4 +123,4 @@
 </section>
 <footer>Atlas · Đồ thị tri thức Thế chiến II <a href="https://github.com/binhdayne/MXH" target="_blank" rel="noreferrer">Mã nguồn đồ án</a><a href="https://github.com/tabler/tabler" target="_blank" rel="noreferrer">Tabler</a></footer></main>
 <dialog id="edge-inspector" aria-labelledby="edge-inspector-title"><div class="inspector-head"><div><span class="eyebrow">KÍNH LÚP BẰNG CHỨNG</span><h2 id="edge-inspector-title">Quan hệ</h2></div><button type="button" data-close aria-label="Đóng bằng chứng">Đóng ×</button></div><p id="edge-identity"></p><div id="edge-variants" hidden><label for="edge-variant">Mối quan hệ khác giữa hai thực thể</label><select class="form-select" id="edge-variant"></select></div><div id="edge-provenance"></div><section id="edge-excerpt" hidden><h3 id="edge-excerpt-title">Trích dẫn nguyên văn</h3><blockquote id="edge-quote"></blockquote></section></dialog>
-<script src="vendor/d3.v7.9.0.min.js"></script><script src="graph-model.js?v=explore1"></script><script src="graph-view.js?v=wikicrawl1"></script><script src="explore-model.js?v=explore1"></script><script src="evidence.js?v=publicnav1"></script><script src="time-machine.js?v=publicnav1"></script><script src="network.js?v=wikicrawl1"></script><script src="qa.js?v=vi-family1"></script><script src="historical-map.js?v=mapEventsOnly1"></script><script src="name-search.js?v=vi1"></script><script src="vi-labels.js?v=wikicrawl1"></script><script src="history-library.js?v=topics2"></script><script src="app.js?v=qaIntro2"></script></body></html>
+<script src="vendor/d3.v7.9.0.min.js"></script><script src="graph-model.js?v=explore1"></script><script src="graph-view.js?v=montserrat1"></script><script src="explore-model.js?v=explore1"></script><script src="evidence.js?v=publicnav1"></script><script src="time-machine.js?v=publicnav1"></script><script src="network.js?v=wikicrawl1"></script><script src="qa.js?v=vi-family1"></script><script src="historical-map.js?v=mapEventsOnly1"></script><script src="name-search.js?v=vi1"></script><script src="vi-labels.js?v=wikicrawl1"></script><script src="history-library.js?v=topics2"></script><script src="app.js?v=qaIntro2"></script></body></html>

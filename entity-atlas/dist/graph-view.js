@@ -102,10 +102,10 @@ class GraphView{
   c.globalAlpha=1;
   if(this.labels){
    const candidates=[...visible.values()].sort((a,b)=>{const score=p=>p.node.id===active?1e9:p.node.id===this.focusId?1e8:neighborhood?.has(p.node.id)?1e7+(p.node.degree||0):p.node.pagerank||0;return score(b)-score(a)});
-   let count=0;const cap=this.nodes.length>300?(k>.8?110:25):90;c.font='13px Inter,Arial';
+   let count=0;const cap=this.nodes.length>300?(k>.8?110:25):90;c.font='13px Montserrat,Arial';
    for(const p of candidates){if(count>=cap)break;if(neighborhood&&!neighborhood.has(p.node.id))continue;const text=p.node.name.length>30?p.node.name.slice(0,28)+'…':p.node.name,width=c.measureText(text).width+10,box=GraphModel.placeLabel(p.x,p.y,p.r,width,20,occupied,w,h-22);if(!box)continue;occupied.add(box);c.fillStyle='#ffffffed';c.fillRect(box.x,box.y,box.w,box.h);c.fillStyle='#203832';c.fillText(text,box.x+5,box.y+14);count++}
   }
-  c.globalAlpha=1;c.fillStyle='#647b72';c.font='12px Inter,Arial';c.fillText(Math.round(k*100)+'%',12,h-12);
+  c.globalAlpha=1;c.fillStyle='#647b72';c.font='12px Montserrat,Arial';c.fillText(Math.round(k*100)+'%',12,h-12);
  }
 }
 root.GraphView=GraphView;
