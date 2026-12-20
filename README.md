@@ -9,7 +9,7 @@
 
 ## Ứng dụng chân dung thực thể
 
-[Mở Entity Atlas](https://wwii-entity-atlas.brightgrass5.chatgpt.site) · [Hướng dẫn đầy đủ](entity-atlas/README.md) · [Báo cáo PDF 13 trang](reports/Bao-cao-Entity-Atlas-The-chien-II.pdf)
+[Mở Entity Atlas](https://wwii-entity-atlas.brightgrass5.chatgpt.site) · [Hướng dẫn đầy đủ](entity-atlas/README.md)
 
 Snapshot bàn giao có **2.750 nút, 6.642 cạnh và 17 loại quan hệ**. Ứng dụng gồm tìm kiếm, đồ thị có dấu 1–3 bước, nguồn từng cạnh, thời gian, PageRank, cộng đồng, k-core, xuất JSON và GraphRAG theo đường đi tối đa 4 bước.
 
