@@ -1,6 +1,6 @@
-# Mạng chính trị thời Thế chiến II · Entity Atlas
+# Entity Atlas · Đồ thị tri thức Thế chiến II
 
-Đồ án Phân tích mạng xã hội từ Wikipedia tiếng Anh về chính khách, đảng phái, chính phủ và sự kiện liên quan giai đoạn 1939–1945.
+Đồ án phân tích mạng xã hội và xây dựng đồ thị tri thức từ Wikipedia tiếng Việt và tiếng Anh. Dữ liệu bao gồm nhân vật, đảng phái, chính phủ, sự kiện, địa điểm và tư liệu liên quan đến Thế chiến II (1939–1945).
 
 | Sinh viên | MSSV |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 [Mở Entity Atlas](https://wwii-entity-atlas.brightgrass5.chatgpt.site) · [Hướng dẫn đầy đủ](entity-atlas/README.md)
 
-Snapshot bàn giao có **2.750 nút, 6.642 cạnh và 17 loại quan hệ**. Ứng dụng gồm tìm kiếm, đồ thị có dấu 1–3 bước, nguồn từng cạnh, thời gian, PageRank, cộng đồng, k-core, xuất JSON và GraphRAG theo đường đi tối đa 4 bước.
+Bản chụp đồ thị có **3.122 nút, 7.117 cạnh, 13 loại thực thể và 37 loại quan hệ**. Ứng dụng có tra cứu chủ đề, hồ sơ thực thể, toàn cảnh mạng, bộ lọc thời gian, bản đồ lịch sử và hỏi đáp GraphRAG theo đường đi tối đa 4 bước. Người dùng có thể mở bằng chứng và nguồn Wikipedia của từng cạnh.
 
 ```powershell
 cd entity-atlas
@@ -31,12 +31,13 @@ Qwen2.5-3B-Instruct có 3,09 tỷ tham số, dùng GGUF Q4_K_M / llama.cpp CPU h
 
 | Chỉ số snapshot | Giá trị |
 | --- | ---: |
-| Thành phần liên thông | 14 |
+| Thành phần liên thông | 21 |
 | Thành phần lớn nhất | 1.966 nút |
 | Khoảng cách trung bình LCC | 2,856 |
-| Cộng đồng Louvain, seed 1945 | 59 |
-| Modularity | 0,723 |
-| σ so đối chứng bảo toàn bậc | 1,035 |
+| Tỷ lệ cặp có đường đi | 44,57% |
+| Cộng đồng Louvain, seed 1945 | 58 |
+| Modularity | 0,747 |
+| σ so với đối chứng bảo toàn bậc | 1,049 |
 
 [Số liệu đầy đủ](entity-atlas/analysis.json). Mạng rời nhau nên không báo khoảng cách trung bình hữu hạn trên mọi cặp. Kết quả so ER rất khác so đối chứng giữ bậc; chưa đủ bằng chứng mạnh để kết luận thế giới nhỏ. Các thuật toán cấu trúc dùng phép chiếu đơn vô hướng; PageRank cạnh dương được tính riêng.
 
@@ -70,6 +71,5 @@ Trong wwii, chạy `python build_wwii.py --cache cache --output rebuilt`, rồi 
 
 - entity-atlas: giao diện, snapshot, SNA, corpus, SLM, GraphRAG và đánh giá.
 - wwii: pipeline bảng/luật, nạp Neo4j, nguồn và audit nền.
-- reports: báo cáo bàn giao.
 
-Văn bản Wikipedia giữ ghi công và điều kiện sử dụng theo [NOTICE](entity-atlas/NOTICE.md). Mỗi cạnh giữ URL nguồn; các giới hạn và định nghĩa chỉ số nằm trong README ứng dụng và báo cáo.
+Văn bản Wikipedia giữ ghi công và điều kiện sử dụng theo [NOTICE](entity-atlas/NOTICE.md). Mỗi cạnh giữ URL nguồn; xem [README ứng dụng](entity-atlas/README.md) để biết giới hạn và định nghĩa chỉ số.
